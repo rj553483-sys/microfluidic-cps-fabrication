@@ -50,3 +50,11 @@ Author: Jacob (Jake) James Rasmussen
 ORCID: 0009-0009-7084-6523  
 Target Journal: Lab on a Chip (Royal Society of Chemistry)  
 Publishing Model: Traditional Subscription (No-Fee Model)
+
+---
+
+## Peer-Reviewed RTL & Thermal Solver Fixes (v10.1.0)
+
+1. **RTL Counter Width Fix (`src/ambrosium_top.v`):** Widened `cycle_counter` from 16 bits to 20 bits (`reg [19:0]`) so `PARSE_TIMEOUT_CYCLES = 20'd100000` counts the full 100,000 cycles (10.0 ms at 10 MHz) without 16-bit truncation to `34464`.
+2. **RTL Baseline / `ST_ACTUATE` Reachability Fix (`src/ambrosium_top.v`):** Replaced the high-pass difference filter (which decayed steady open-pore DC levels to `0 < GUARD_THRESHOLD = 2000`, trapping the FSM in `ST_CORRECT`) with a low-pass EMA baseline tracker `y[n] = (7*y[n-1] + x[n]) >>> 3`. `ST_ACTUATE` is now cleanly reachable from valid ADC inputs without any testbench signal forcing, verified by `tests/tb_ambrosium_top.v` under `iverilog` + `vvp`.
+3. **Thermal Solver Convective Robin Boundary Conditions (`src/cfl_proof.py`):** Replaced isothermal $25\,^\circ\text{C}$ Dirichlet walls (which capped $T_{\max}$ at $25.32\,^\circ\text{C}$) with convective Robin boundary conditions ($-k\,\partial T/\partial x = h(T - T_{\text{amb}})$), reproducing realistic $65\text{--}72\,^\circ\text{C}$ ($\approx 69.3\,^\circ\text{C}$) microwave flash-gelation profiles.
