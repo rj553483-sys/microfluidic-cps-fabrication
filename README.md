@@ -5,7 +5,7 @@
 ![Pytest](https://img.shields.io/badge/pytest-10%2F10%20passing-16A34A)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25605710.svg)](https://doi.org/10.5281/zenodo.25605710)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610717.svg)](https://doi.org/10.5281/zenodo.25610717)
 
 > **Manuscript:** *"Project AMBROSIUM v10.1: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology"*  
 > **Author:** Jacob James Rasmussen (CVTC STEM Division; ORCID: `0009-0009-7084-6523`)

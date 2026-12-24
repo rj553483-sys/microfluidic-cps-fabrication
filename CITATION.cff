@@ -10,11 +10,11 @@ date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/microfluidic-cps-fabrication"
 abstract: "Project AMBROSIUM v10 RTL: microfluidic cyber-physical fabrication verification suite (Icarus Verilog RTL testbench, Python thermal/CFL checks). Release version 2.0.0; RTL design revision Ambrosium v10."
-doi: "10.5281/zenodo.25605710"
+doi: "10.5281/zenodo.25610717"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25605710"
-    description: "Zenodo archive of release V2.0.0"
+    value: "10.5281/zenodo.25610717"
+    description: "Zenodo archive of version 10.2.0 (this version)"
   - type: doi
     value: "10.5281/zenodo.25605709"
     description: "Zenodo concept DOI (all versions)"
