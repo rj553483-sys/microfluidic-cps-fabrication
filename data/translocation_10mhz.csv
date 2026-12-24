@@ -1,4 +1,4 @@
-time_us,raw_adc_14bit,baseline_hp_filtered_pA,blockade_flag,fsm_state
+time_us,raw_adc_14bit,simulated_ma_baseline_subtracted_pA,blockade_flag,fsm_state
 0.0,8242,201.24,0,1
 0.1,8177,199.65,0,1
 0.2,8257,201.62,0,1

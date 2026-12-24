@@ -1,5 +1,20 @@
 # Changelog
 
+## v10.2.0 — 2026-12-24 (RTL BRAM FIFO Remediation, Zero-Warning Lint & Ground-Truth Audit Fixes)
+
+### Fixed
+- **Synthesizable 1024 × 14-bit Circular BRAM FIFO (`src/ambrosium_top.v`):** Added a real synchronous Simple Dual-Port (1W1R) read/write interface (`wr_en`, `rd_en`, `rd_data`, `fifo_empty`, `fifo_full`, `fifo_count`) with a reset-free synchronous memory block so Yosys 0.52 (`synth_xilinx -family xc7`) infers a real Xilinx 7-series **`RAMB18E1`** Block RAM primitive (previously optimized away to `0 BRAM` because `fifo_mem` was never read).
+- **Zero-Warning Verilator Lint (`src/ambrosium_top.v`):** Removed dead registers `x_prev` and `x_curr` left over from the v10.0 high-pass filter, and expressed the bit-exact EMA recurrence as `y[n] = y[n-1] + ((x[n] - y[n-1]) >>> 3)` (algebraically identical to `(7*y[n-1] + x[n]) >>> 3` in two's complement, requiring `0 DSP48E1` multipliers and zero unused wire bits). `verilator --lint-only -Wall src/ambrosium_top.v` now exits `0` with **0 warnings**.
+- **Updated Open-Source Synthesis Report (`data/yosys_synthesis_report.json`):** Regenerated via `scripts/run_open_source_synthesis.py`: 359 cells = 98 LUTs (LUT2–LUT6), 85 flip-flops (69 FDCE + 16 FDRE), 27 CARRY4, 2 MUXF7, 1 MUXF8, 0 DSP48E1, **1 RAMB18E1**, 1 BUFG, 19 IBUF, 49 OBUF, 76 INV; Verilator exit code 0, 0 warnings.
+- **WCET 10× Labeling Correction:** Corrected `WCET = 1.42 ms` to exact **`0.142 ms`** (`1,420 cycles @ 10 MHz`) across `data/ambrosium_v10_verification.json`, `scripts/generate_figures.py`, `figures/figure5_vector.svg`, `scripts/build_docs.py`, and `README.md`.
+- **Honest Verification Status Labels (`data/ambrosium_v10_verification.json`, `README.md`):** Replaced all false bare `"Verified"` labels on unexecuted hardware/bench subsystems with `"Simulation + Open-Source Synthesis Only"` / `"Pending Hardware Bench"`.
+- **Stale CSV Column Header (`data/translocation_10mhz.csv`):** Renamed `baseline_hp_filtered_pA` to `simulated_ma_baseline_subtracted_pA` and updated provenance documentation in `data/manifest.json`.
+
+### Added
+- **Expanded Verilog Testbench (`tests/tb_ambrosium_top.v`):** Expanded from 20 to **39 self-checking assertions** (zero forced signals), exercising FIFO underflow protection, 16-word write/drain integrity, full 1024-word fill, circular overwrite when full, simultaneous write+read, full 1024-word bit-exact read-back drain, 100,000-cycle `ST_PARSE` dwell, and 1,420-cycle (`0.142 ms`) `ST_CORRECT` WCET.
+- **CI Lint Gate & Expanded Pytest Suite:** Added `verilator --lint-only -Wall src/ambrosium_top.v` to `.github/workflows/python-test.yml` and expanded `tests/test_synthesis_benchmarks.py` to **10/10 pytest** assertions enforcing `RAMB18E1 >= 1`, 0 Verilator warnings, exact `0.142 ms` WCET, honest status labels, and updated CSV header.
+- Updated `data/manifest.json` (100% SHA-256 verified).
+
 ## Peer Benchmark & Open-Source Synthesis — 2026-12-24
 
 - Ran real open-source logic synthesis of `src/ambrosium_top.v` with Yosys 0.52 (`synth_xilinx -family xc7 -top ambrosium_top`) and Verilator 5.032 lint (`--lint-only -Wall`); saved `data/yosys_synthesis_report.json` with the unmodified Yosys `stat -json` output, clearly labeled as open-source Yosys synthesis, NOT Vivado place-and-route, timing, or board capture.

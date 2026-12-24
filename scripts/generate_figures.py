@@ -64,15 +64,20 @@ module tb_trace;
     reg [13:0] adc_data = 14'd0;
     reg trigger_in = 0;
     wire [1:0] fsm_state;
-    wire ed_gate_en, actuate_sfat, rf_enable, blockade_flag, fifo_full;
+    wire ed_gate_en, actuate_sfat, rf_enable, blockade_flag, fifo_empty, fifo_full;
+    wire [13:0] rd_data;
+    wire [10:0] fifo_count;
     wire [15:0] y_prev_out;
 
     ambrosium_top dut (
         .clk(clk), .rst_n(rst_n), .adc_data(adc_data),
+        .wr_en(1'b1), .rd_en(1'b0),
         .trigger_in(trigger_in), .fsm_state(fsm_state),
         .actuate_sfat(actuate_sfat), .rf_enable(rf_enable),
         .ed_gate_en(ed_gate_en), .blockade_flag(blockade_flag),
-        .fifo_full(fifo_full), .y_prev_out(y_prev_out)
+        .rd_data(rd_data), .fifo_empty(fifo_empty),
+        .fifo_full(fifo_full), .fifo_count(fifo_count),
+        .y_prev_out(y_prev_out)
     );
     always #50 clk = ~clk;
 
@@ -359,7 +364,7 @@ def make_figure5():
         ("Tsai-Wu SFAT MEMS Array (FI = 0.92 / 1.00)", 92.0),
         ("RF Flash-Gelation Window (66.55 C / 72 C max)", 92.4),
         ("Electrodialysis Gate Ceiling (< 1.23 V H2O limit)", 81.3),
-        ("FPGA Control WCET (1.42 ms / 10.0 ms loop)", 14.2),
+        ("FPGA Control WCET (0.142 ms / 10.0 ms loop)", 1.42),
         ("1D Thermal PDE Courant Ratio (r = 0.0572 / 0.50)", 11.4),
         ("SFAT Hydrodynamic Taylor No. (Ta = 0.02 / 41.2)", 0.05),
     ]

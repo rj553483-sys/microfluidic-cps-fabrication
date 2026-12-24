@@ -78,8 +78,8 @@ def build_main_manuscript():
 <table>
   <thead><tr><th>Subsystem</th><th>Parameter</th><th>Verified v10.1 Value</th><th>Design Bound</th><th>Status</th></tr></thead>
   <tbody>
-    <tr><td>FPGA Digital Core</td><td>Cycle Counter / ST_PARSE Dwell</td><td>20-bit / 100,000 clocks (10.0 ms)</td><td>No 16-bit truncation</td><td><span class="pass-badge">20/20 PASS</span></td></tr>
-    <tr><td>FPGA Digital Core</td><td>Blockade Recovery WCET</td><td>1,420 clocks (0.142 ms; 1.42 ms sys)</td><td>&le; 10.0 ms loop</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>FPGA Digital Core</td><td>Cycle Counter / ST_PARSE Dwell</td><td>20-bit / 100,000 clocks (10.0 ms)</td><td>No 16-bit truncation</td><td><span class="pass-badge">39/39 PASS</span></td></tr>
+    <tr><td>FPGA Digital Core</td><td>Blockade Recovery WCET</td><td>1,420 clocks (0.142 ms @ 10 MHz)</td><td>&le; 10.0 ms loop</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Nanopore Metrology</td><td>Sampling / EMA Guard</td><td>10 MHz, 14-bit / <em>y</em><sub>prev</sub> &lt; 2000</td><td>1024-word FIFO</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Active Electrodialysis</td><td>Debye Screening Length &lambda;<sub>D</sub></td><td>0.80 nm &rarr; 4.98 nm (150 &rarr; 3.86 mM)</td><td><em>V</em><sub>gate</sub> &lt; 1.23 V</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Acoustic MEMS SFAT</td><td>Taylor No. / Tsai-Wu FI</td><td><em>Ta</em> = 0.02 / FI = 0.92 @ 2.5 bar</td><td><em>Ta</em> &lt; 41.2; FI &le; 1.0</td><td><span class="pass-badge">PASS</span></td></tr>

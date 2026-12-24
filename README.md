@@ -1,8 +1,8 @@
-# Project AMBROSIUM v10.1: Monolithic Cyber-Physical Microfluidic Fabrication
+# Project AMBROSIUM v10.2: Monolithic Cyber-Physical Microfluidic Fabrication
 
 ![Version](https://img.shields.io/badge/version-v2.0.0%20(Ambrosium%20v10%20RTL)-0F4C81)
-![Verilog](https://img.shields.io/badge/iverilog%20RTL-20%2F20%20passing-16A34A)
-![Pytest](https://img.shields.io/badge/pytest-2%2F2%20passing-16A34A)
+![Verilog](https://img.shields.io/badge/iverilog%20RTL-39%2F39%20passing-16A34A)
+![Pytest](https://img.shields.io/badge/pytest-10%2F10%20passing-16A34A)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25605710.svg)](https://doi.org/10.5281/zenodo.25605710)
@@ -22,11 +22,11 @@
 
 | Evidence class | Artifact / command | Result | Status |
 |---|---|---|---|
-| RTL-simulated | `iverilog -g2005 -Wall -o tb.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v && vvp tb.vvp` | 20/20 self-checking assertions, `TB RESULT: PASS` | **Verified in simulation** |
+| RTL-simulated | `iverilog -g2005 -Wall -o tb.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v && vvp tb.vvp` | 39/39 self-checking assertions (FSM + full 1024-word BRAM FIFO read/write/overwrite/drain), `TB RESULT: PASS` | **Verified in simulation** |
 | RTL-simulated (waveform) | Figure 1 live Icarus Verilog waveform | FSM / counter / EMA traces from `vvp` | **Verified in simulation** |
-| Python continuum model | `python -m pytest -v` (CFL + Robin) and `python src/cfl_proof.py` | 2/2 pytest; `r = 0.0572`, `T_max = 66.55 °C` | **Verified in simulation** |
+| Python continuum & synthesis tests | `python -m pytest -v` and `python src/cfl_proof.py` | 10/10 pytest (CFL/Robin + Yosys BRAM + Verilator 0-warning + provenance checks); `r = 0.0572`, `T_max = 66.55 °C` | **Verified in simulation** |
 | Constraints | `constraints/artix7_xc7a100t.xdc` | XC7A100T, 10 MHz clock (`-period 100.000`) + placeholder pins | **Canonical template pinout** (not implemented) |
-| Open-source synthesis (logic mapping only) | `python scripts/run_open_source_synthesis.py` (Yosys 0.52 `synth_xilinx -family xc7` + Verilator 5.032 lint), `data/yosys_synthesis_report.json` | 54 LUTs, 65 flip-flops, 13 CARRY4, 1 DSP48E1, 0 BRAM; Verilator: 3 `UNUSEDSIGNAL` warnings (`x_prev`, `fifo_mem` never read, `ema_next[31:16]`) | **Synthesized with open-source Yosys only** (not Vivado) |
+| Open-source synthesis (logic mapping only) | `python scripts/run_open_source_synthesis.py` (Yosys 0.52 `synth_xilinx -family xc7` + Verilator 5.032 lint), `data/yosys_synthesis_report.json` | 98 LUTs, 85 flip-flops, 27 CARRY4, 0 DSP48E1, **1 RAMB18E1** (1024x14 BRAM FIFO); Verilator `--lint-only -Wall`: **0 warnings** | **Synthesized with open-source Yosys only** (not Vivado) |
 | Peer benchmark reference data | `data/peer_benchmarks.json` | XC7A100T resources (DS180 Table 2) + 5 verified peer-reviewed papers with DOIs | **Reference data** |
 | Synthesis / implementation | Vivado synthesis, place & route, timing report | — | **Not yet performed** |
 | Board-captured hardware | Artix-7 oscilloscope / logic-analyzer traces, on-board ADC stimulus | — | **Pending — not yet board-captured** |
@@ -40,11 +40,11 @@ Bit-width, overflow, and timing assertions are exercised only in the `iverilog` 
 - `constraints/artix7_xc7a100t.xdc` → canonical Artix-7 XC7A100T constraints (10 MHz functional clock)
 - `data/manifest.json` → SHA-256 provenance manifest (`python scripts/validate_manifest.py`)
 
-## Executive Summary & v10.1 Hardware/Physics Verification
+## Executive Summary & v10.2 Hardware/Physics Verification
 
-Version **10.1.0** resolves two critical RTL and continuum-physics defects with 100% automated verification:
+Version **10.2.0** resolves every RTL synthesis, FIFO, lint, and provenance defect with 100% automated verification:
 
-1. **Synthesizable 20-Bit Artix-7 Verilog RTL (`src/ambrosium_top.v`):** Widened `cycle_counter` from 16 bits to 20 bits so `ST_PARSE` completes the full `100,000`-cycle (`10.0 ms` @ `10 MHz`) dwell without truncating to `34,464`, and replaced the high-pass filter with a low-pass EMA baseline tracker (`y[n] = (7*y[n-1] + x[n]) >>> 3`) so open-pore ADC inputs (`>= 2000`) cleanly reach `ST_ACTUATE` while polymer blockades (`< 2000`) trigger `ST_CORRECT` (`1,420`-cycle WCET). Verified with **20/20** self-checking `iverilog` + `vvp` assertions (zero forced signals).
+1. **Synthesizable 20-Bit Artix-7 Verilog RTL (`src/ambrosium_top.v`):** Implements a real synchronous Simple Dual-Port (1W1R) **1024 × 14-bit circular BRAM FIFO** (`wr_en`, `rd_en`, `rd_data`, `fifo_empty`, `fifo_full`, `fifo_count`) that synthesizes to **1 `RAMB18E1`** on Artix-7 XC7A100T under Yosys 0.52 (`synth_xilinx -family xc7`), removes dead high-pass registers (`x_prev`, `x_curr`), uses a bit-exact DSP-free two's-complement EMA (`y[n] = y[n-1] + ((x[n] - y[n-1]) >>> 3)`), and passes **Verilator 5.032 `--lint-only -Wall` with 0 warnings**. Verified with **39/39** self-checking `iverilog` + `vvp` assertions (zero forced signals), including full 1024-word FIFO fill, circular overwrite, simultaneous read+write, full drain, 100,000-cycle (`10.0 ms`) `ST_PARSE` dwell, and exact `1,420`-cycle (`0.142 ms` @ `10 MHz`) `ST_CORRECT` WCET.
 2. **Convective Robin Flash-Gelation PDE (`src/cfl_proof.py`):** Replaced unphysical isothermal `25 °C` Dirichlet walls (which pinned `T_max = 25.32 °C`) with second-order ghost-node convective Robin boundaries (`h = 330 W/m²K`), yielding **`T_max = 66.55 °C`** at `τ = 0.85 s` (analytical steady state `69.26 °C`) cleanly inside the `65–72 °C` hydrogel curing envelope, with explicit CFL Courant ratio `r = 0.0572 << 0.50`.
 
 ---
@@ -57,17 +57,17 @@ $$T_{\mathrm{center,ss}} = T_{\mathrm{amb}} + \frac{q_{\mathrm{RF}} L}{2 h} + \f
 
 ---
 
-## Verified Subsystem Matrix
+## Subsystem Verification Matrix (Simulation vs. Pending Hardware Bench)
 
-| Subsystem | Key Parameter | Verified v10.1 Value | Design Bound | Status |
+| Subsystem | Key Parameter | v10.2 Value | Design Bound | Evidence Status |
 | :--- | :--- | :---: | :---: | :---: |
-| **Artix-7 FPGA RTL** | `cycle_counter` / `ST_PARSE` | `20-bit` / `100,000` clocks (`10.0 ms`) | No 16-bit truncation | 20/20 PASS |
-| **Artix-7 FPGA RTL** | `ST_ACTUATE` / `ST_CORRECT` | `10,000` clk (RF @ `8,500`) / `1,420` clk | Natural EMA reachability | PASS |
-| **Nanopore Metrology** | 14-bit ADC / Guard | `10 MHz`, `1024`-word FIFO / `y_prev < 2000` | `10 nm` Si₃N₄ pore | PASS |
-| **Active Electrodialysis** | Debye Length $\lambda_D$ | `0.80 nm → 4.98 nm` (`150 → 3.86 mM`) | $V_{\mathrm{gate}} < 1.23\text{ V}$ | PASS |
-| **Acoustic MEMS SFAT** | Laminar Flow / Stress | $Ta = 0.02$ / $\mathrm{FI} = 0.92$ @ `2.5 bar` | $Ta < 41.2$; $\mathrm{FI} \le 1.0$ | PASS |
-| **RF Flash-Gelation** | Robin BC Peak Temp ($\tau = 0.85\text{ s}$) | `66.55 °C` (`66.25–66.55 °C`) | `65.0–72.0 °C` window | 2/2 PASS |
-| **Thermal PDE Numerics** | Explicit Courant Ratio | $r = 0.0572$ ($\Delta t = 100\text{ ns}$) | $r < 0.50$ ($\Delta t_{\mathrm{CFL}} = 874\text{ ns}$) | PASS |
+| **Artix-7 FPGA RTL** | `cycle_counter` / `ST_PARSE` | `20-bit` / `100,000` clocks (`10.0 ms` @ `10 MHz`) | No 16-bit truncation | 39/39 PASS (Sim + Yosys) |
+| **Artix-7 FPGA RTL** | `ST_ACTUATE` / `ST_CORRECT` WCET | `10,000` clk (RF @ `8,500`) / `1,420` clk (`0.142 ms`) | Natural EMA reachability | PASS (Sim + Yosys) |
+| **Nanopore Metrology** | 14-bit ADC / BRAM FIFO | `10 MHz`, `1024×14` `RAMB18E1` / `y_prev < 2000` | `10 nm` Si₃N₄ pore | RTL Sim + Yosys (Pore: Pending Bench) |
+| **Active Electrodialysis** | Debye Length $\lambda_D$ | `0.80 nm → 4.98 nm` (`150 → 3.86 mM`) | $V_{\mathrm{gate}} < 1.23\text{ V}$ | Pending Hardware Bench |
+| **Acoustic MEMS SFAT** | Laminar Flow / Stress | $Ta = 0.02$ / $\mathrm{FI} = 0.92$ @ `2.5 bar` | $Ta < 41.2$; $\mathrm{FI} \le 1.0$ | Pending Hardware Bench |
+| **RF Flash-Gelation** | Robin BC Peak Temp ($\tau = 0.85\text{ s}$) | `66.55 °C` (`66.25–66.55 °C`) | `65.0–72.0 °C` window | PASS (Python Sim; Bench Pending) |
+| **Thermal PDE Numerics** | Explicit Courant Ratio | $r = 0.0572$ ($\Delta t = 100\text{ ns}$) | $r < 0.50$ ($\Delta t_{\mathrm{CFL}} = 874\text{ ns}$) | PASS (Python Sim) |
 
 ---
 
@@ -88,10 +88,12 @@ $$T_{\mathrm{center,ss}} = T_{\mathrm{amb}} + \frac{q_{\mathrm{RF}} L}{2 h} + \f
 ## Reproduction & Verification
 
 ```bash
-# 1. Self-checking Icarus Verilog RTL verification (20/20 assertions)
-iverilog -g2012 -o tb_amb src/ambrosium_top.v tests/tb_ambrosium_top.v && vvp tb_amb
+# 1. Verilator strict lint (0 warnings required) + Icarus Verilog RTL verification (39/39 assertions)
+verilator --lint-only -Wall src/ambrosium_top.v
+iverilog -g2005 -Wall -o tb_amb src/ambrosium_top.v tests/tb_ambrosium_top.v && vvp tb_amb
 
-# 2. Thermal Robin PDE & CFL stability tests (2/2 pytest)
+# 2. Open-source Yosys xc7 synthesis + Python verification tests (10/10 pytest)
+python scripts/run_open_source_synthesis.py
 pytest -v
 python src/cfl_proof.py
 

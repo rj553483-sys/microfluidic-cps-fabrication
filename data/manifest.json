@@ -13,41 +13,41 @@
     "figure": "Committed vector figure generated from the solvers."
   },
   "notes": [
-    "No board-captured data (oscilloscope / logic-analyzer traces, implemented timing reports) exist in this repository; all RTL evidence is simulation-only.",
+    "No board-captured data (oscilloscope / logic-analyzer traces, Vivado implemented timing reports) exist in this repository; all RTL evidence is simulation + open-source Yosys logic synthesis + Verilator lint only.",
     "Binary deliverables (docs/*.pdf, figures/*_300dpi.png) are generated locally and intentionally not tracked."
   ],
   "files": [
     {
       "path": "data/ambrosium_v10_verification.json",
-      "sha256": "a2acc59b6be791239f6c8e8e9010f97fca484f18e5dd58ece9dc0f02acd38052",
-      "bytes": 3838,
-      "dataset_version": "v10.0 subsystem verification record (retained; RTL updated in v10.1)",
+      "sha256": "71204b77f22e604bc007451cade4eec2a01582814ef0101ad449ac405fc12131",
+      "bytes": 4761,
+      "dataset_version": "v10.2 subsystem verification record (remediated 2026-12-24)",
       "data_tier": "summary",
-      "description": "Subsystem verification matrix exported from the v10 design audit; the hardware platform field reads XC7A100T, matching the RTL header and the canonical constraints/artix7_xc7a100t.xdc."
+      "description": "Subsystem verification matrix with corrected WCET = 0.142 ms (1,420 cycles @ 10 MHz) and honest status labels ('Simulation + Open-Source Synthesis Only' / 'Pending Hardware Bench'); hardware platform XC7A100T matches src/ambrosium_top.v and constraints/artix7_xc7a100t.xdc."
     },
     {
       "path": "data/translocation_10mhz.csv",
-      "sha256": "e24024705b398a346ad168726ba50873b694600f5d8f8ff6fd43a6179357e4ae",
-      "bytes": 10821,
-      "dataset_version": "v10.1",
+      "sha256": "50d52da1d0562b0d6fa81e7e9e0599eedfe0fe8d75b4212bc87287b3d5d03149",
+      "bytes": 10833,
+      "dataset_version": "v10.2 (header remediated 2026-12-24)",
       "data_tier": "summary",
-      "description": "Simulated 10 MHz nanopore translocation trace (raw 14-bit ADC, baseline, blockade flag, FSM state) used for Figure 4."
+      "description": "Simulated 10 MHz nanopore translocation trace (raw 14-bit ADC, simulated moving-average baseline-subtracted current simulated_ma_baseline_subtracted_pA, blockade flag, FSM state). Not measured nanopore hardware data."
     },
     {
       "path": "src/ambrosium_top.v",
-      "sha256": "ef1c80a614b8dad804067517abca93701cec231706d19281bd69161b4bac81f1",
-      "bytes": 5814,
-      "dataset_version": "v10.1 (20-bit cycle counter, EMA baseline)",
+      "sha256": "3ae5ba5a61640c186ed6f324be8487a694a586c2062dadef18370255cc7acaab",
+      "bytes": 8175,
+      "dataset_version": "v10.2 (synchronous 1W1R RAMB18E1 FIFO, 20-bit counter, bit-exact EMA, 0 Verilator warnings)",
       "data_tier": "code",
-      "description": "Synthesizable Verilog-2005 RTL top module (kept in src/ so existing CI and testbench paths stay valid)."
+      "description": "Synthesizable Verilog-2005 RTL top module with real synchronous 1024 x 14-bit circular BRAM FIFO (wr_en, rd_en, rd_data, fifo_empty, fifo_full, fifo_count) inferring RAMB18E1 on Artix-7 XC7A100T."
     },
     {
       "path": "tests/tb_ambrosium_top.v",
-      "sha256": "7dcbeb9179cdf91184b7ecf86f3872e7d48f7f32047e575fbd3cd92127b58e6b",
-      "bytes": 6173,
-      "dataset_version": "v10.1 (20 self-checking assertions)",
+      "sha256": "20bdb20d50ddcb9d1f89f435c51b5b91b9874b150bcb96d2548a602ecbee778c",
+      "bytes": 11617,
+      "dataset_version": "v10.2 (39 self-checking assertions)",
       "data_tier": "code",
-      "description": "Self-checking Icarus Verilog testbench."
+      "description": "Self-checking Icarus Verilog testbench exercising FIFO write/fill/circular-overwrite/simultaneous-R-W/drain integrity, 20-bit counter, EMA guard, and 1,420-cycle (0.142 ms) WCET."
     },
     {
       "path": "constraints/artix7_xc7a100t.xdc",
@@ -59,11 +59,11 @@
     },
     {
       "path": "data/yosys_synthesis_report.json",
-      "sha256": "605c805f58c37faa8c1e6ae498ebc26acd7d87b81b9e881f397e0383fef04e12",
-      "bytes": 3475,
-      "dataset_version": "Yosys 0.52 / Verilator 5.032 (2026-12-24)",
+      "sha256": "af04f0ebec7b05dacc0776cc67aad34c9caed76aa414bb4ec0a3466c5a0ce04d",
+      "bytes": 3655,
+      "dataset_version": "Yosys 0.52 / Verilator 5.032 (v10.2, 2026-12-24)",
       "data_tier": "summary",
-      "description": "Open-source Yosys synth_xilinx (xc7) utilization with unmodified stat -json plus Verilator lint warnings for src/ambrosium_top.v. Not Vivado place-and-route, not timing, not board capture."
+      "description": "Open-source Yosys synth_xilinx (xc7) utilization (98 LUTs, 85 FFs, 27 CARRY4, 0 DSP48E1, 1 RAMB18E1) with unmodified stat -json plus Verilator --lint-only -Wall (0 warnings) for src/ambrosium_top.v. Not Vivado place-and-route, not timing, not board capture."
     },
     {
       "path": "data/peer_benchmarks.json",
