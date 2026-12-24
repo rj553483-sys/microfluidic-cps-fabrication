@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "data/ambrosium_v10_verification.json",
-      "sha256": "a840e490bb5e304d8566281926567056768203de8e73c37bf1e246a1297d6af3",
-      "bytes": 4761,
+      "sha256": "0573d1db210e72502cd441d7d7e59088db1606a4678a2dfc51f1ca946d4f9e88",
+      "bytes": 4725,
       "dataset_version": "v10.2 subsystem verification record (remediated 2026-12-24)",
       "data_tier": "summary",
       "description": "Subsystem verification matrix with corrected WCET = 0.142 ms (1,420 cycles @ 10 MHz) and honest status labels ('Simulation + Open-Source Synthesis Only' / 'Pending Hardware Bench'); hardware platform XC7A100T matches src/ambrosium_top.v and constraints/artix7_xc7a100t.xdc."
