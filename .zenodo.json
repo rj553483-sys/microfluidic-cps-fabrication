@@ -1,0 +1,22 @@
+{
+  "title": "microfluidic-cps-fabrication: Project AMBROSIUM v10 RTL - Monolithic Cyber-Physical Microfluidic Fabrication",
+  "description": "<p>Project AMBROSIUM v10 RTL verification suite for a microfluidic cyber-physical fabrication design: Verilog RTL with Icarus Verilog testbench, Python convective Robin flash-gelation and CFL stability checks, and Artix-7 XC7A100T constraints at 10 MHz. RTL simulation only; no synthesis, implementation, or board-captured hardware results are claimed.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "microfluidics",
+    "FPGA",
+    "Verilog",
+    "RTL verification",
+    "Artix-7",
+    "nanopore"
+  ],
+  "access_right": "open"
+}

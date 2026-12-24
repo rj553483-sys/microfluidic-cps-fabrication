@@ -1,5 +1,12 @@
 # Changelog
 
+## Repository Metadata Polish - 2026-12-24
+
+- Added live GitHub Actions CI badge to `README.md` and a Zenodo DOI badge.
+- Restored the full standard MIT License text in `LICENSE` (previously truncated), so GitHub detects the license as MIT. The prose/figures licensing note remains in `README.md`.
+- Synchronized `CITATION.cff` (author Jacob James Rasmussen, ORCID 0009-0009-7084-6523).
+- Added `.zenodo.json` deposition metadata (used by Zenodo for any future archived release).
+
 ## Final Compliance Cleanup — 2026-12-24 (Canonical FPGA Target / Clock)
 
 - Reconciled the FPGA target and clock to the verified base truth: **Artix-7 XC7A100T at 10 MHz**, as stated in the `src/ambrosium_top.v` header (`XC7A100T-2CSG324C`, `10 MHz Parallel Clock`) and in `data/ambrosium_v10_verification.json` (`XC7A100T`; `10 MHz, 14-bit Parallel ADC`).
