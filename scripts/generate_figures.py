@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Publication-Grade Figure Generator for Project AMBROSIUM v10.1
+Publication-Grade Figure Generator for Project AMBROSIUM v10.2.0
 Generates 300-DPI PNG and Vector SVG figures directly from src/cfl_proof.py
 and live Icarus Verilog (iverilog + vvp) simulation of src/ambrosium_top.v.
 """
@@ -179,7 +179,7 @@ def make_figure1():
     ax3.set_ylim(-200, 4600)
     ax3.legend(loc="lower left", ncol=2, fontsize=7.8, frameon=True, framealpha=0.92)
 
-    fig.suptitle("Figure 1: Verified Artix-7 FPGA RTL Simulation of ambrosium_top.v (v10.1)", fontsize=12, fontweight="bold", y=0.995)
+    fig.suptitle("Figure 1: Verified Artix-7 FPGA RTL Simulation of ambrosium_top.v (v10.2.0)", fontsize=12, fontweight="bold", y=0.995)
     save_fig(fig, "figure1")
 
 def solve_thermal_profile(bc_type="robin", t_final=0.85, h_conv=330.0, T_amb=25.0, q_rf=5.8e8):
@@ -240,7 +240,7 @@ def make_figure2():
     ax1.plot(x, T_dir, color=C_RED, lw=2.2, ls="--", label=f"Legacy Isothermal Dirichlet BC: $T_{{\\max}} = {np.max(T_dir):.2f}\\,^\\circ\\mathrm{{C}}$")
     ax1.axhline(69.26, color=C_GRAY, ls=":", lw=1.4, label=r"Analytical Steady-State ($69.26\,^\circ\mathrm{C}$)")
 
-    ax1.annotate(f"v10.1 Robin Solution\n$T_{{\\max}} = {np.max(T_rob):.2f}\\,^\\circ\\mathrm{{C}}$ at $\\tau = 0.85$ s\n(Inside gelation window)",
+    ax1.annotate(f"v10.2.0 Robin Solution\n$T_{{\\max}} = {np.max(T_rob):.2f}\\,^\\circ\\mathrm{{C}}$ at $\\tau = 0.85$ s\n(Inside gelation window)",
                  xy=(25.0, np.max(T_rob)), xytext=(7.0, 48.0), fontsize=8.2,
                  bbox=dict(boxstyle="round,pad=0.35", fc="#F0FDF4", ec=C_GREEN),
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.3))
@@ -358,7 +358,7 @@ def make_figure4():
     save_fig(fig, "figure4")
 
 def make_figure5():
-    """Figure 5: Multi-Subsystem Verification & Safety Margin Audit for Project AMBROSIUM v10.1."""
+    """Figure 5: Multi-Subsystem Verification & Safety Margin Audit for Project AMBROSIUM v10.2.0."""
     fig, ax = plt.subplots(figsize=(10.2, 4.3))
     items = [
         ("Tsai-Wu SFAT MEMS Array (FI = 0.92 / 1.00)", 92.0),
@@ -379,7 +379,7 @@ def make_figure5():
     ax.set_yticklabels([x[0] for x in items], fontsize=8.5)
     ax.invert_yaxis()
     ax.set_xlabel("Constraint Utilization (%)")
-    ax.set_title("Figure 5: Project AMBROSIUM v10.1 Cross-Domain Verification & Safety Margin Audit")
+    ax.set_title("Figure 5: Project AMBROSIUM v10.2.0 Cross-Domain Verification & Safety Margin Audit")
     ax.set_xlim(0, 116)
     ax.legend(loc="lower right", fontsize=8.3)
     save_fig(fig, "figure5")

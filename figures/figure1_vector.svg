@@ -2236,7 +2236,7 @@ z
    </g>
   </g>
   <g id="text_39">
-   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="398.039688" y="16.318125" transform="rotate(-0 398.039688 16.318125)">Figure 1: Verified Artix-7 FPGA RTL Simulation of ambrosium_top.v (v10.1)</text>
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="398.039688" y="16.318125" transform="rotate(-0 398.039688 16.318125)">Figure 1: Verified Artix-7 FPGA RTL Simulation of ambrosium_top.v (v10.2.0)</text>
   </g>
  </g>
  <defs>

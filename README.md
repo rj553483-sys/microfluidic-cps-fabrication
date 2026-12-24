@@ -7,7 +7,7 @@
 [![CI](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610717.svg)](https://doi.org/10.5281/zenodo.25610717)
 
-> **Manuscript:** *"Project AMBROSIUM v10.1: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology"*  
+> **Manuscript:** *"Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology"*  
 > **Author:** Jacob James Rasmussen (CVTC STEM Division; ORCID: `0009-0009-7084-6523`)
 
 ---
@@ -110,7 +110,22 @@ python scripts/build_docs.py
 - **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
 
 > **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
-- **References (DOIs):** Dekker (2007) `10.1038/nnano.2007.27`; Schoch et al. (2008) `10.1103/RevModPhys.80.839`; Courant et al. (1967) `10.1147/rd.112.0215`.
+
+## References
+
+1. Whitesides, G. M. (2006). The origins and the future of microfluidics. *Nature*, 442(7101), 368–373. https://doi.org/10.1038/nature05058
+2. Sackmann, E. K., Fulton, A. L., & Beebe, D. J. (2014). The present and future role of microfluidics in biomedical research. *Nature*, 507(7491), 181–189. https://doi.org/10.1038/nature13118
+3. Dekker, C. (2007). Solid-state nanopores. *Nature Nanotechnology*, 2(4), 209–215. https://doi.org/10.1038/nnano.2007.27
+4. Merchant, C. A., Healy, K., Wanunu, M., Ray, V., Peterman, N., Bartel, J., Fischbein, M. D., Venta, K., Luo, Z., Johnson, A. T. C., & Drndić, M. (2010). DNA translocation through graphene nanopores. *Nano Letters*, 10(8), 2915–2921. https://doi.org/10.1021/nl101046t
+5. Schoch, R. B., Han, J., & Renaud, P. (2008). Transport phenomena in nanofluidics. *Reviews of Modern Physics*, 80(3), 839–883. https://doi.org/10.1103/RevModPhys.80.839
+6. Probstein, R. F. (2003). *Physicochemical Hydrodynamics: An Introduction*. Wiley-Interscience. ISBN 978-0-471-45830-2.
+7. Mani, A., & Bazant, M. Z. (2011). Deionization shocks in microstructures. *Physical Review E*, 84(6), 061504. https://doi.org/10.1103/PhysRevE.84.061504
+8. Yeo, L. Y., & Friend, J. R. (2014). Surface acoustic wave microfluidics. *Annual Review of Fluid Mechanics*, 46(1), 379–406. https://doi.org/10.1146/annurev-fluid-010313-141418
+9. Friend, J., & Yeo, L. Y. (2011). Microscale acoustofluidics: Microfluidics driven via acoustics and ultrasonics. *Reviews of Modern Physics*, 83(2), 647–704. https://doi.org/10.1103/RevModPhys.83.647
+10. Tsai, S. W., & Wu, E. M. (1971). A general theory of strength for anisotropic materials. *Journal of Composite Materials*, 5(1), 58–80. https://doi.org/10.1177/002199837100500106
+11. Metaxas, A. C., & Meredith, R. J. (1983). *Industrial Microwave Heating*. Peter Peregrinus (for the Institution of Electrical Engineers). ISBN 0-906048-89-3.
+12. Incropera, F. P., DeWitt, D. P., Bergman, T. L., & Lavine, A. S. (2017). *Fundamentals of Heat and Mass Transfer* (8th ed.). Wiley.
+13. Courant, R., Friedrichs, K., & Lewy, H. (1967). On the partial difference equations of mathematical physics. *IBM Journal of Research and Development*, 11(2), 215–234. https://doi.org/10.1147/rd.112.0215
 
 Compliance checks:
 

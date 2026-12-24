@@ -563,7 +563,7 @@ Q 75.159581 191.137688 78.029581 191.137688
 z
 " style="fill: #f0fdf4; stroke: #009e73; stroke-linejoin: miter"/>
     </g>
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'" transform="translate(78.029581 165.793122)">v10.1 Robin Solution</text>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'" transform="translate(78.029581 165.793122)">v10.2.0 Robin Solution</text>
     <!-- $T_{\max} = 66.55\,^\circ\mathrm{C}$ at $\tau = 0.85$ s -->
     <g transform="translate(78.029581 175.634723)">
      <text>
