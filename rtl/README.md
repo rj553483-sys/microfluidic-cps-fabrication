@@ -13,6 +13,6 @@ vvp tb_ambrosium_top.vvp
 |---|---|
 | RTL top | `src/ambrosium_top.v` |
 | Testbench | `tests/tb_ambrosium_top.v` (see `tb/README.md`) |
-| Constraints (template) | `constraints/artix7_xc7a35t.xdc` |
+| Constraints (canonical XC7A100T, 10 MHz) | `constraints/artix7_xc7a100t.xdc` |
 
 Checksums for these files are recorded in `data/manifest.json`.

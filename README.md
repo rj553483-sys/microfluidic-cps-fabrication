@@ -23,7 +23,7 @@
 | RTL-simulated | `iverilog -g2005 -Wall -o tb.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v && vvp tb.vvp` | 20/20 self-checking assertions, `TB RESULT: PASS` | **Verified in simulation** |
 | RTL-simulated (waveform) | Figure 1 live Icarus Verilog waveform | FSM / counter / EMA traces from `vvp` | **Verified in simulation** |
 | Python continuum model | `python -m pytest -v` (CFL + Robin) and `python src/cfl_proof.py` | 2/2 pytest; `r = 0.0572`, `T_max = 66.55 °C` | **Verified in simulation** |
-| Constraints | `constraints/artix7_xc7a35t.xdc` | Clock + placeholder pins | **Template only** (not implemented) |
+| Constraints | `constraints/artix7_xc7a100t.xdc` | XC7A100T, 10 MHz clock (`-period 100.000`) + placeholder pins | **Canonical template pinout** (not implemented) |
 | Synthesis / implementation | Vivado synthesis, place & route, timing report | — | **Not yet performed** |
 | Board-captured hardware | Artix-7 oscilloscope / logic-analyzer traces, on-board ADC stimulus | — | **Pending — not yet board-captured** |
 
@@ -33,7 +33,7 @@ Bit-width, overflow, and timing assertions are exercised only in the `iverilog` 
 
 - `rtl/README.md` → RTL lives at `src/ambrosium_top.v` (path preserved for CI)
 - `tb/README.md` → testbench lives at `tests/tb_ambrosium_top.v` (path preserved for CI)
-- `constraints/artix7_xc7a35t.xdc` → Artix-7 XC7A35T constraint template
+- `constraints/artix7_xc7a100t.xdc` → canonical Artix-7 XC7A100T constraints (10 MHz functional clock)
 - `data/manifest.json` → SHA-256 provenance manifest (`python scripts/validate_manifest.py`)
 
 ## Executive Summary & v10.1 Hardware/Physics Verification

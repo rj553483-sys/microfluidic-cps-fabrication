@@ -23,7 +23,7 @@
       "bytes": 3838,
       "dataset_version": "v10.0 subsystem verification record (retained; RTL updated in v10.1)",
       "data_tier": "summary",
-      "description": "Subsystem verification matrix exported from the v10 design audit; the hardware platform field reads XC7A100T while the v10.1 constraints template targets XC7A35T."
+      "description": "Subsystem verification matrix exported from the v10 design audit; the hardware platform field reads XC7A100T, matching the RTL header and the canonical constraints/artix7_xc7a100t.xdc."
     },
     {
       "path": "data/translocation_10mhz.csv",
@@ -50,12 +50,12 @@
       "description": "Self-checking Icarus Verilog testbench."
     },
     {
-      "path": "constraints/artix7_xc7a35t.xdc",
-      "sha256": "079218d28e5b2c285ded2ecf45bdf616de31337480b2dfe65c2caf882713e2ac",
-      "bytes": 3891,
-      "dataset_version": "template v1.0",
+      "path": "constraints/artix7_xc7a100t.xdc",
+      "sha256": "d2dc8076841c713ab314e7f8da74265f5919eb8f654daa40243c69560e28e1e3",
+      "bytes": 4234,
+      "dataset_version": "canonical v1.0 (reconciled 2026-12-24)",
       "data_tier": "config",
-      "description": "Artix-7 XC7A35T constraint TEMPLATE (clock + placeholder pins); not used in any implemented bitstream."
+      "description": "Canonical Artix-7 XC7A100T constraints (10 MHz functional clock, create_clock -period 100.000 -waveform {0 50.000}; placeholder pins); device and clock match src/ambrosium_top.v and data/ambrosium_v10_verification.json. Not used in any implemented bitstream."
     }
   ]
 }

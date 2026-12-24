@@ -1,5 +1,12 @@
 # Changelog
 
+## Final Compliance Cleanup — 2026-12-24 (Canonical FPGA Target / Clock)
+
+- Reconciled the FPGA target and clock to the verified base truth: **Artix-7 XC7A100T at 10 MHz**, as stated in the `src/ambrosium_top.v` header (`XC7A100T-2CSG324C`, `10 MHz Parallel Clock`) and in `data/ambrosium_v10_verification.json` (`XC7A100T`; `10 MHz, 14-bit Parallel ADC`).
+- Added `constraints/artix7_xc7a100t.xdc` with `create_clock -period 100.000 -waveform {0 50.000} -name sys_clk [get_ports clk]` (100.000 ns period, 50% duty cycle) and placeholder pins; still not implemented and not board-captured.
+- Removed the obsolete `constraints/artix7_xc7a35t.xdc` template (XC7A35T, 100 MHz / 10.000 ns) so only one canonical constraints file exists (its content remains in git history at `e8030dd`).
+- Updated `README.md`, `constraints/README.md`, `rtl/README.md`, and `data/manifest.json` (path + SHA-256) accordingly.
+
 ## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
 
 - Added Tier 1 Active Hardware/RTL Candidate Scope & Status banner, Verification Evidence Table (RTL-simulated iverilog/vvp 20/20 + pytest 2/2 vs. board-captured evidence pending), and code vs. prose/figures licensing note.
