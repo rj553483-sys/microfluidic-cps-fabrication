@@ -74,6 +74,8 @@ python scripts/build_docs.py
 
 - **RTL & Testbench:** `src/ambrosium_top.v`, `tests/tb_ambrosium_top.v`
 - **Thermal/PDE Solver & Tests:** `src/cfl_proof.py`, `src/utils.py`, `tests/test_thermal.py`
-- **Figures:** `figures/figure{1..5}_vector.svg` and `figures/figure{1..5}_300dpi.png`
-- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf`
+- **Figures:** `figures/figure{1..5}_vector.svg` (300-DPI PNGs `figures/figure{1..5}_300dpi.png` via `scripts/generate_figures.py`)
+- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+
+> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 - **References (DOIs):** Dekker (2007) `10.1038/nnano.2007.27`; Schoch et al. (2008) `10.1103/RevModPhys.80.839`; Courant et al. (1967) `10.1147/rd.112.0215`.
