@@ -23,7 +23,7 @@ jobs:
         run: |
           python src/cfl_proof.py
           python src/utils.py
-          pytest -v
+          python -m pytest -v
 
   verilog-testbench:
     runs-on: ubuntu-latest
