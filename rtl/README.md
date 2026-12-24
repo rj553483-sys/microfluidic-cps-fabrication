@@ -1,0 +1,18 @@
+# rtl/ — Synthesizable RTL
+
+The synthesizable top module is **`src/ambrosium_top.v`** (Verilog-2005, 20-bit `cycle_counter`, EMA baseline tracker).
+
+It is intentionally kept at `src/ambrosium_top.v` so the existing GitHub Actions job, testbench command, and figure generator keep working unchanged:
+
+```bash
+iverilog -g2005 -Wall -o tb_ambrosium_top.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v
+vvp tb_ambrosium_top.vvp
+```
+
+| Logical role | Path |
+|---|---|
+| RTL top | `src/ambrosium_top.v` |
+| Testbench | `tests/tb_ambrosium_top.v` (see `tb/README.md`) |
+| Constraints (template) | `constraints/artix7_xc7a35t.xdc` |
+
+Checksums for these files are recorded in `data/manifest.json`.

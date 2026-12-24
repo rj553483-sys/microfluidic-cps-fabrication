@@ -1,5 +1,12 @@
 # Changelog
 
+## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
+
+- Added Tier 1 Active Hardware/RTL Candidate Scope & Status banner, Verification Evidence Table (RTL-simulated iverilog/vvp 20/20 + pytest 2/2 vs. board-captured evidence pending), and code vs. prose/figures licensing note.
+- Added `rtl/`, `tb/` layout notes (RTL and testbench kept at `src/` and `tests/` so CI paths stay valid) and `constraints/artix7_xc7a35t.xdc` Artix-7 XC7A35T template (`create_clock -period 10.000`, placeholder pins).
+- Added `.gitignore`, `pyproject.toml`, `data/manifest.json` (SHA-256) and `scripts/validate_manifest.py`; CI now validates the manifest.
+
+
 ## v10.1.0 — 2026-12-23 (RTL Verification & Convective Robin Thermal Fixes)
 
 ### Fixed

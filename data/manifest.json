@@ -1,0 +1,61 @@
+{
+  "manifest_schema_version": "1.0.0",
+  "repository": "microfluidic-cps-fabrication",
+  "generated": "2026-12-24",
+  "hash_algorithm": "sha256",
+  "validation": "python scripts/validate_manifest.py (also run in GitHub Actions CI)",
+  "data_tier_definitions": {
+    "raw": "Primary observational / experimental records as distributed by the source archive.",
+    "summary": "Derived, aggregated, or solver-generated values (not primary records).",
+    "config": "Reproduction / configuration inputs.",
+    "metadata": "Descriptive documentation about data access.",
+    "code": "Solver or verification source whose embedded constants are provenance inputs.",
+    "figure": "Committed vector figure generated from the solvers."
+  },
+  "notes": [
+    "No board-captured data (oscilloscope / logic-analyzer traces, implemented timing reports) exist in this repository; all RTL evidence is simulation-only.",
+    "Binary deliverables (docs/*.pdf, figures/*_300dpi.png) are generated locally and intentionally not tracked."
+  ],
+  "files": [
+    {
+      "path": "data/ambrosium_v10_verification.json",
+      "sha256": "a2acc59b6be791239f6c8e8e9010f97fca484f18e5dd58ece9dc0f02acd38052",
+      "bytes": 3838,
+      "dataset_version": "v10.0 subsystem verification record (retained; RTL updated in v10.1)",
+      "data_tier": "summary",
+      "description": "Subsystem verification matrix exported from the v10 design audit; the hardware platform field reads XC7A100T while the v10.1 constraints template targets XC7A35T."
+    },
+    {
+      "path": "data/translocation_10mhz.csv",
+      "sha256": "e24024705b398a346ad168726ba50873b694600f5d8f8ff6fd43a6179357e4ae",
+      "bytes": 10821,
+      "dataset_version": "v10.1",
+      "data_tier": "summary",
+      "description": "Simulated 10 MHz nanopore translocation trace (raw 14-bit ADC, baseline, blockade flag, FSM state) used for Figure 4."
+    },
+    {
+      "path": "src/ambrosium_top.v",
+      "sha256": "ef1c80a614b8dad804067517abca93701cec231706d19281bd69161b4bac81f1",
+      "bytes": 5814,
+      "dataset_version": "v10.1 (20-bit cycle counter, EMA baseline)",
+      "data_tier": "code",
+      "description": "Synthesizable Verilog-2005 RTL top module (kept in src/ so existing CI and testbench paths stay valid)."
+    },
+    {
+      "path": "tests/tb_ambrosium_top.v",
+      "sha256": "7dcbeb9179cdf91184b7ecf86f3872e7d48f7f32047e575fbd3cd92127b58e6b",
+      "bytes": 6173,
+      "dataset_version": "v10.1 (20 self-checking assertions)",
+      "data_tier": "code",
+      "description": "Self-checking Icarus Verilog testbench."
+    },
+    {
+      "path": "constraints/artix7_xc7a35t.xdc",
+      "sha256": "079218d28e5b2c285ded2ecf45bdf616de31337480b2dfe65c2caf882713e2ac",
+      "bytes": 3891,
+      "dataset_version": "template v1.0",
+      "data_tier": "config",
+      "description": "Artix-7 XC7A35T constraint TEMPLATE (clock + placeholder pins); not used in any implemented bitstream."
+    }
+  ]
+}

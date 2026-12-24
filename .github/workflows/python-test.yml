@@ -36,3 +36,5 @@ jobs:
           iverilog -g2005 -Wall -o tb_ambrosium_top.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v
           vvp tb_ambrosium_top.vvp | tee tb_output.log
           grep -q "TB RESULT: PASS" tb_output.log
+      - name: Validate data/manifest.json (schema + SHA-256)
+        run: python scripts/validate_manifest.py

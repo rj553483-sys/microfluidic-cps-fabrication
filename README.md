@@ -10,6 +10,32 @@
 
 ---
 
+## Scope & Status (Compliance Pass, 2026-12-24)
+
+> **Tier 1 — Active Hardware/RTL Candidate.** Scope is deliberately narrow: the synthesizable 20-bit Artix-7 safety-controller RTL (`src/ambrosium_top.v`) and the 1D convective-Robin thermal / CFL solver. All verification evidence to date is **simulation-based**; no physical Artix-7 board has been programmed or measured.
+
+> **Licensing:** Source code (Python, Verilog, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
+
+### Verification Evidence Table
+
+| Evidence class | Artifact / command | Result | Status |
+|---|---|---|---|
+| RTL-simulated | `iverilog -g2005 -Wall -o tb.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v && vvp tb.vvp` | 20/20 self-checking assertions, `TB RESULT: PASS` | **Verified in simulation** |
+| RTL-simulated (waveform) | Figure 1 live Icarus Verilog waveform | FSM / counter / EMA traces from `vvp` | **Verified in simulation** |
+| Python continuum model | `python -m pytest -v` (CFL + Robin) and `python src/cfl_proof.py` | 2/2 pytest; `r = 0.0572`, `T_max = 66.55 °C` | **Verified in simulation** |
+| Constraints | `constraints/artix7_xc7a35t.xdc` | Clock + placeholder pins | **Template only** (not implemented) |
+| Synthesis / implementation | Vivado synthesis, place & route, timing report | — | **Not yet performed** |
+| Board-captured hardware | Artix-7 oscilloscope / logic-analyzer traces, on-board ADC stimulus | — | **Pending — not yet board-captured** |
+
+Bit-width, overflow, and timing assertions are exercised only in the `iverilog` testbench; thermal and CFL stability assertions are exercised only in `pytest`. Claims about physical hardware behaviour remain unverified until board capture.
+
+### Repository Layout (FPGA / RTL)
+
+- `rtl/README.md` → RTL lives at `src/ambrosium_top.v` (path preserved for CI)
+- `tb/README.md` → testbench lives at `tests/tb_ambrosium_top.v` (path preserved for CI)
+- `constraints/artix7_xc7a35t.xdc` → Artix-7 XC7A35T constraint template
+- `data/manifest.json` → SHA-256 provenance manifest (`python scripts/validate_manifest.py`)
+
 ## Executive Summary & v10.1 Hardware/Physics Verification
 
 Version **10.1.0** resolves two critical RTL and continuum-physics defects with 100% automated verification:
@@ -79,3 +105,9 @@ python scripts/build_docs.py
 
 > **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 - **References (DOIs):** Dekker (2007) `10.1038/nnano.2007.27`; Schoch et al. (2008) `10.1103/RevModPhys.80.839`; Courant et al. (1967) `10.1147/rd.112.0215`.
+
+Compliance checks:
+
+```bash
+python scripts/validate_manifest.py     # validate data/manifest.json schema, data_tier labels and SHA-256 checksums
+```
