@@ -8,7 +8,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610717.svg)](https://doi.org/10.5281/zenodo.25610717)
 
 > **Manuscript:** *"Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology"*  
-> **Author:** Jacob James Rasmussen (CVTC STEM Division; ORCID: `0009-0009-7084-6523`)
+> **Author:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA; ORCID: [`0009-0009-7084-6523`](https://orcid.org/0009-0009-7084-6523)  
+> **Archive:** Zenodo version DOI [10.5281/zenodo.25610717](https://doi.org/10.5281/zenodo.25610717) (v10.2.0); Zenodo concept DOI [10.5281/zenodo.25605709](https://doi.org/10.5281/zenodo.25605709) (all versions)
 
 ---
 
@@ -64,8 +65,8 @@ $$T_{\mathrm{center,ss}} = T_{\mathrm{amb}} + \frac{q_{\mathrm{RF}} L}{2 h} + \f
 | **Artix-7 FPGA RTL** | `cycle_counter` / `ST_PARSE` | `20-bit` / `100,000` clocks (`10.0 ms` @ `10 MHz`) | No 16-bit truncation | 39/39 PASS (Sim + Yosys) |
 | **Artix-7 FPGA RTL** | `ST_ACTUATE` / `ST_CORRECT` WCET | `10,000` clk (RF @ `8,500`) / `1,420` clk (`0.142 ms`) | Natural EMA reachability | PASS (Sim + Yosys) |
 | **Nanopore Metrology** | 14-bit ADC / BRAM FIFO | `10 MHz`, `1024×14` `RAMB18E1` / `y_prev < 2000` | `10 nm` Si₃N₄ pore | RTL Sim + Yosys (Pore: Pending Bench) |
-| **Active Electrodialysis** | Debye Length $\lambda_D$ | `0.80 nm → 4.98 nm` (`150 → 3.86 mM`) | $V_{\mathrm{gate}} < 1.23\text{ V}$ | Pending Hardware Bench |
-| **Acoustic MEMS SFAT** | Laminar Flow / Stress | $Ta = 0.02$ / $\mathrm{FI} = 0.92$ @ `2.5 bar` | $Ta < 41.2$; $\mathrm{FI} \le 1.0$ | Pending Hardware Bench |
+| **Active Electrodialysis** | Debye Length $\lambda_D$ | `0.80 nm → 4.99 nm` (`150 → 3.86 mM`) | $V_{\mathrm{gate}} < 1.23\text{ V}$ | Pending Hardware Bench |
+| **Acoustic MEMS SFAT** | Laminar Flow / Stress | $Ta = 0.02$ / $\mathrm{FI} = 0.31$ @ `2.5 bar` | $Ta < 41.2$; $\mathrm{FI} \le 1.0$ | Pending Hardware Bench |
 | **RF Flash-Gelation** | Robin BC Peak Temp ($\tau = 0.85\text{ s}$) | `66.55 °C` (`66.25–66.55 °C`) | `65.0–72.0 °C` window | PASS (Python Sim; Bench Pending) |
 | **Thermal PDE Numerics** | Explicit Courant Ratio | $r = 0.0572$ ($\Delta t = 100\text{ ns}$) | $r < 0.50$ ($\Delta t_{\mathrm{CFL}} = 874\text{ ns}$) | PASS (Python Sim) |
 
@@ -107,9 +108,9 @@ python scripts/build_docs.py
 - **RTL & Testbench:** `src/ambrosium_top.v`, `tests/tb_ambrosium_top.v`
 - **Thermal/PDE Solver & Tests:** `src/cfl_proof.py`, `src/utils.py`, `tests/test_thermal.py`
 - **Figures:** `figures/figure{1..5}_vector.svg` (300-DPI PNGs `figures/figure{1..5}_300dpi.png` via `scripts/generate_figures.py`)
-- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated via `scripts/build_docs.py`; `docs/Main_Manuscript.pdf` is tracked in git, the other deliverables are generated locally)
 
-> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
+> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the supplementary `docs/*.pdf` deliverables are generated locally (the current `docs/Main_Manuscript.pdf` is committed) with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 
 ## References
 

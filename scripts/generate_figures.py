@@ -303,13 +303,13 @@ def make_figure3():
     conc_mM = np.logspace(0.2, 2.3, 250)
     lambda_D_nm = 0.304 / np.sqrt(conc_mM * 1e-3) * (0.80 / (0.304 / np.sqrt(0.150)))
     ax2.semilogx(conc_mM, lambda_D_nm, color=C_BLUE, lw=2.5, label=r"Debye Screening Length $\lambda_D(C_{\mathrm{NaCl}})$")
-    ax2.scatter([150.0, 3.86], [0.80, 4.98], color=[C_RED, C_GREEN], s=90, zorder=5, edgecolor="black")
+    ax2.scatter([150.0, 3.86], [0.80, 4.99], color=[C_RED, C_GREEN], s=90, zorder=5, edgecolor="black")
     ax2.annotate("Physiological Baseline\n150 mM NaCl $\\rightarrow \\lambda_D = 0.80$ nm",
                  xy=(150.0, 0.80), xytext=(12.0, 1.6), fontsize=8.1,
                  bbox=dict(boxstyle="round,pad=0.3", fc="#FEF2F2", ec=C_RED),
                  arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.2))
-    ax2.annotate("Active Electrodialysis ($V_{\\mathrm{gate}} < 1.23$ V)\n3.86 mM NaCl $\\rightarrow \\lambda_D = 4.98$ nm\n(6.2x expansion)",
-                 xy=(3.86, 4.98), xytext=(10.0, 5.2), fontsize=8.1,
+    ax2.annotate("Active Electrodialysis ($V_{\\mathrm{gate}} < 1.23$ V)\n3.86 mM NaCl $\\rightarrow \\lambda_D = 4.99$ nm\n(6.2x expansion)",
+                 xy=(3.86, 4.99), xytext=(10.0, 5.2), fontsize=8.1,
                  bbox=dict(boxstyle="round,pad=0.3", fc="#F0FDF4", ec=C_GREEN),
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.2))
     ax2.set_xlabel("NaCl Electrolyte Concentration (mM, log scale)")
@@ -361,7 +361,7 @@ def make_figure5():
     """Figure 5: Multi-Subsystem Verification & Safety Margin Audit for Project AMBROSIUM v10.2.0."""
     fig, ax = plt.subplots(figsize=(10.2, 4.3))
     items = [
-        ("Tsai-Wu SFAT MEMS Array (FI = 0.92 / 1.00)", 92.0),
+        ("Tsai-Wu SFAT MEMS Array (FI = 0.31 / 1.00)", 31.2),
         ("RF Flash-Gelation Window (66.55 C / 72 C max)", 92.4),
         ("Electrodialysis Gate Ceiling (< 1.23 V H2O limit)", 81.3),
         ("FPGA Control WCET (0.142 ms / 10.0 ms loop)", 1.42),

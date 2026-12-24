@@ -61,7 +61,7 @@
       "components": [
         {
           "parameter": "Debye Screening Length Expansion",
-          "value": "0.80 nm -> 4.98 nm",
+          "value": "0.80 nm -> 4.99 nm",
           "status": "Pending Hardware Bench"
         },
         {
@@ -101,7 +101,7 @@
         },
         {
           "parameter": "Tsai-Wu Failure Index",
-          "value": "FI = 0.92 <= 1.0 at 2.5 bar",
+          "value": "FI = 0.31 <= 1.0 at 2.5 bar",
           "status": "Pending Hardware Bench"
         }
       ]

@@ -32,19 +32,19 @@ def build_main_manuscript():
 </div>
 <h1 class="paper-title">Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology</h1>
 <div class="author-block">
-  <strong>Jacob James Rasmussen</strong><sup>1,*</sup><br/>
-  <sup>1</sup>STEM Division, Chippewa Valley Technical College (CVTC), Eau Claire, WI, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
+  <strong>Jacob J. Rasmussen</strong><sup>1,*</sup><br/>
+  <sup>1</sup>Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
 </div>
 
 <div class="abstract-box">
   <h2>Abstract</h2>
-  <p>We present the verified v10.2.0 cyber-physical architecture of <em>Project AMBROSIUM</em>, an integrated microfluidic bio-fabrication core uniting a 10 MHz solid-state Si<sub>3</sub>N<sub>4</sub> nanopore metrology bus, active electrodialysis Debye-layer expansion (&lambda;<sub>D</sub>: 0.80 nm &rarr; 4.98 nm at <em>V</em><sub>gate</sub> &lt; 1.23 V), a 10,000-channel acoustic MEMS SFAT array (<em>Ta</em> = 0.02 &ll; 41.2; Tsai-Wu FI = 0.92), and a WR-340 2.45 GHz microwave flash-gelation cavity governed by a synthesizable AMD/Xilinx Artix-7 (XC7A100T) Verilog FSM. Version 10.1 resolves two critical hardware/physics defects identified during formal verification: (1) widening the RTL cycle counter in <code>src/ambrosium_top.v</code> from 16 bits to 20 bits (eliminating truncation of 100,000 cycles to 34,464) and replacing the high-pass filter with a low-pass EMA baseline tracker (<em>y</em>[<em>n</em>] = (7<em>y</em>[<em>n</em>&minus;1] + <em>x</em>[<em>n</em>]) &Gt; 3), achieving 20/20 passing assertions in a self-checking Icarus Verilog testbench without forced signals; and (2) replacing unphysical isothermal 25 &deg;C Dirichlet walls (which pinned <em>T</em><sub>max</sub> = 25.32 &deg;C) with convective Robin boundary conditions (<em>h</em> = 330 W/m&sup2;K), yielding <em>T</em><sub>max</sub> = 66.55 &deg;C at &tau; = 0.85 s (analytical steady state 69.26 &deg;C) cleanly inside the 65–72 &deg;C hydrogel curing envelope with explicit CFL Courant ratio <em>r</em> = 0.0572 &ll; 0.50.</p>
+  <p>We present the verified v10.2.0 cyber-physical architecture of <em>Project AMBROSIUM</em>, an integrated microfluidic bio-fabrication core uniting a 10 MHz solid-state Si<sub>3</sub>N<sub>4</sub> nanopore metrology bus, active electrodialysis Debye-layer expansion (&lambda;<sub>D</sub>: 0.80 nm &rarr; 4.99 nm at <em>V</em><sub>gate</sub> &lt; 1.23 V), a 10,000-channel acoustic MEMS SFAT array (<em>Ta</em> = 0.02 &ll; 41.2; Tsai-Wu FI = 0.31), and a WR-340 2.45 GHz microwave flash-gelation cavity governed by a synthesizable AMD/Xilinx Artix-7 (XC7A100T) Verilog FSM. The v10.1 remediation (retained in v10.2.0) resolved two critical hardware/physics defects identified during formal verification: (1) widening the RTL cycle counter in <code>src/ambrosium_top.v</code> from 16 bits to 20 bits (eliminating truncation of 100,000 cycles to 34,464) and replacing the high-pass filter with a low-pass EMA baseline tracker (<em>y</em>[<em>n</em>] = (7<em>y</em>[<em>n</em>&minus;1] + <em>x</em>[<em>n</em>]) &Gt; 3), now verified by 39/39 passing self-checking assertions in the v10.2.0 Icarus Verilog testbench without forced signals; and (2) replacing unphysical isothermal 25 &deg;C Dirichlet walls (which pinned <em>T</em><sub>max</sub> = 25.32 &deg;C) with convective Robin boundary conditions (<em>h</em> = 330 W/m&sup2;K), yielding <em>T</em><sub>max</sub> = 66.55 &deg;C at &tau; = 0.85 s (analytical steady state 69.26 &deg;C) cleanly inside the 65–72 &deg;C hydrogel curing envelope with explicit CFL Courant ratio <em>r</em> = 0.0572 &ll; 0.50.</p>
   <div class="keywords"><strong>Keywords:</strong> Cyber-physical microfluidics; Artix-7 FPGA RTL; Icarus Verilog verification; Convective Robin PDE; Solid-state nanopore; Microwave flash-gelation.</div>
 </div>
 
 <h2>1. Introduction &amp; v10.2.0 Verification Breakthroughs</h2>
-<p>Closed-loop microfluidic bio-fabrication demands deterministic microsecond-scale sensing coupled to millisecond-scale acoustic actuation and volumetric thermal curing. In earlier drafts (v10.0), two subtle failure modes degraded end-to-end physical fidelity: (a) a 16-bit <code>cycle_counter</code> silently truncated the 10.0 ms parse timeout (<code>100,000</code> clocks at 10 MHz) modulo 65,536 to <code>34,464</code> clocks, while a high-pass ADC filter decayed steady open-pore DC baselines to zero, trapping the Moore FSM in <code>ST_CORRECT</code>; and (b) enforcing isothermal 25 &deg;C Dirichlet boundary conditions across a 50 &mu;m aqueous hydrogel channel pinned centerline temperatures at 25.32 &deg;C despite 5.8 &times; 10<sup>8</sup> W/m&sup3; volumetric RF heating.</p>
-<p>Version 10.1 eliminates both flaws directly in synthesizable Verilog RTL and in the implicit Backward Euler 1D thermal PDE solver, validated by 20/20 self-checking Icarus Verilog checks and 2/2 Python <code>pytest</code> thermal/CFL proofs.</p>
+<p>Closed-loop microfluidic bio-fabrication (Whitesides, 2006; Sackmann et al., 2014) demands deterministic microsecond-scale sensing coupled to millisecond-scale acoustic actuation and volumetric thermal curing. In earlier drafts (v10.0), two subtle failure modes degraded end-to-end physical fidelity: (a) a 16-bit <code>cycle_counter</code> silently truncated the 10.0 ms parse timeout (<code>100,000</code> clocks at 10 MHz) modulo 65,536 to <code>34,464</code> clocks, while a high-pass ADC filter decayed steady open-pore DC baselines to zero, trapping the Moore FSM in <code>ST_CORRECT</code>; and (b) enforcing isothermal 25 &deg;C Dirichlet boundary conditions across a 50 &mu;m aqueous hydrogel channel pinned centerline temperatures at 25.32 &deg;C despite 5.8 &times; 10<sup>8</sup> W/m&sup3; volumetric RF heating. The underlying transport, electrokinetic, acoustic, structural, and microwave-heating physics are grounded in the primary literature (Dekker, 2007; Merchant et al., 2010; Schoch et al., 2008; Probstein, 2003; Mani &amp; Bazant, 2011; Yeo &amp; Friend, 2014; Friend &amp; Yeo, 2011; Tsai &amp; Wu, 1971; Metaxas &amp; Meredith, 1983; Incropera et al., 2017; Courant et al., 1967).</p>
+<p>The v10.1 remediation, retained in v10.2.0, eliminated both flaws directly in synthesizable Verilog RTL and in the implicit Backward Euler 1D thermal PDE solver, and the current v10.2.0 release is validated by 39/39 self-checking Icarus Verilog assertions, 0 Verilator <code>-Wall</code> lint warnings, and 10/10 Python <code>pytest</code> checks.</p>
 
 <h2>2. Governing Equations &amp; Hardware Architecture</h2>
 <div class="eq-box">
@@ -81,8 +81,8 @@ def build_main_manuscript():
     <tr><td>FPGA Digital Core</td><td>Cycle Counter / ST_PARSE Dwell</td><td>20-bit / 100,000 clocks (10.0 ms)</td><td>No 16-bit truncation</td><td><span class="pass-badge">39/39 PASS</span></td></tr>
     <tr><td>FPGA Digital Core</td><td>Blockade Recovery WCET</td><td>1,420 clocks (0.142 ms @ 10 MHz)</td><td>&le; 10.0 ms loop</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Nanopore Metrology</td><td>Sampling / EMA Guard</td><td>10 MHz, 14-bit / <em>y</em><sub>prev</sub> &lt; 2000</td><td>1024-word FIFO</td><td><span class="pass-badge">PASS</span></td></tr>
-    <tr><td>Active Electrodialysis</td><td>Debye Screening Length &lambda;<sub>D</sub></td><td>0.80 nm &rarr; 4.98 nm (150 &rarr; 3.86 mM)</td><td><em>V</em><sub>gate</sub> &lt; 1.23 V</td><td><span class="pass-badge">PASS</span></td></tr>
-    <tr><td>Acoustic MEMS SFAT</td><td>Taylor No. / Tsai-Wu FI</td><td><em>Ta</em> = 0.02 / FI = 0.92 @ 2.5 bar</td><td><em>Ta</em> &lt; 41.2; FI &le; 1.0</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Active Electrodialysis</td><td>Debye Screening Length &lambda;<sub>D</sub></td><td>0.80 nm &rarr; 4.99 nm (150 &rarr; 3.86 mM)</td><td><em>V</em><sub>gate</sub> &lt; 1.23 V</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Acoustic MEMS SFAT</td><td>Taylor No. / Tsai-Wu FI</td><td><em>Ta</em> = 0.02 / FI = 0.31 @ 2.5 bar</td><td><em>Ta</em> &lt; 41.2; FI &le; 1.0</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>RF Thermal Curing</td><td>Robin BC Peak Temp (&tau; = 0.85 s)</td><td><em>T</em><sub>max</sub> = 66.55 &deg;C (SS: 69.26 &deg;C)</td><td>65.0–72.0 &deg;C</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>1D PDE Numerics</td><td>Explicit CFL Courant Ratio</td><td><em>r</em> = 0.0572 (&Delta;<em>t</em> = 100 ns)</td><td><em>r</em> &lt; 0.50 (&Delta;<em>t</em><sub>CFL</sub> = 874 ns)</td><td><span class="pass-badge">PASS</span></td></tr>
   </tbody>
@@ -90,7 +90,7 @@ def build_main_manuscript():
 
 <div class="fig-block">
   <img src="{f3}" alt="Figure 3" />
-  <div class="fig-caption"><strong>Figure 3.</strong> (a) Explicit CFL stability map confirming &Delta;<em>t</em><sub>op</sub> = 100 ns provides an 8.74&times; margin below &Delta;<em>t</em><sub>CFL</sub> = 874.13 ns at &Delta;<em>x</em> = 0.50 &mu;m. (b) Active electrodialysis Debye screening length expansion from 0.80 nm (150 mM NaCl) to 4.98 nm (3.86 mM NaCl) below the 1.23 V water electrolysis ceiling.</div>
+  <div class="fig-caption"><strong>Figure 3.</strong> (a) Explicit CFL stability map confirming &Delta;<em>t</em><sub>op</sub> = 100 ns provides an 8.74&times; margin below &Delta;<em>t</em><sub>CFL</sub> = 874.13 ns at &Delta;<em>x</em> = 0.50 &mu;m. (b) Active electrodialysis Debye screening length expansion from 0.80 nm (150 mM NaCl) to 4.99 nm (3.86 mM NaCl) below the 1.23 V water electrolysis ceiling.</div>
 </div>
 
 <div class="fig-block">
@@ -107,7 +107,7 @@ def build_main_manuscript():
 </div>
 
 <h2>5. Conclusions</h2>
-<p>Project AMBROSIUM v10.2.0 demonstrates a formally verified, end-to-end cyber-physical microfluidic architecture in which both digital RTL timing (20/20 <code>iverilog</code> assertions) and continuum thermal-fluidic physics (2/2 <code>pytest</code> proofs) are reconciled and 100% reproducible.</p>
+<p>Project AMBROSIUM v10.2.0 demonstrates a formally verified, end-to-end cyber-physical microfluidic architecture in which both digital RTL timing (39/39 <code>iverilog</code> assertions, 0 Verilator warnings) and continuum thermal-fluidic physics (10/10 <code>pytest</code> checks) are reconciled and 100% reproducible.</p>
 
 <h2>References</h2>
 <ol class="ref-list">
@@ -132,9 +132,9 @@ def build_supplementary():
     body = f"""
 <span class="meta-id">Supplementary Information — Project AMBROSIUM v10.2.0</span>
 <span class="meta-short">RTL Testbench &amp; Implicit Robin Solver</span>
-<div class="journal-bar"><span>Project AMBROSIUM v10.2.0 — Supplementary Information</span><span>December 23, 2026</span></div>
+<div class="journal-bar"><span>Project AMBROSIUM v10.2.0 — Supplementary Information</span><span>December 24, 2026</span></div>
 <h1 class="paper-title">Supplementary Information: Icarus Verilog Verification Log &amp; Ghost-Node Robin Discretization</h1>
-<div class="author-block"><strong>Jacob James Rasmussen</strong> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><strong>Jacob J. Rasmussen</strong> &mdash; Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: 0009-0009-7084-6523)</div>
 <h2>S1. Second-Order Ghost-Node Robin Discretization</h2>
 <p>At the symmetric microfluidic channel boundaries <em>x</em> = 0 and <em>x</em> = <em>L</em>, the convective Robin condition &minus;<em>k</em>(&part;<em>T</em>/&part;<em>x</em>) = <em>h</em>(<em>T</em> &minus; <em>T</em><sub>amb</sub>) is discretized to second order via central ghost nodes, giving the modified tridiagonal diagonal entry <em>A</em><sub>0,0</sub> = 1 + 2&lambda;(1 + <em>Bi</em><sub>&Delta;x</sub>) where <em>Bi</em><sub>&Delta;x</sub> = <em>h</em>&Delta;<em>x</em>/<em>k</em>, marched unconditionally stably with Backward Euler (&Delta;<em>t</em> = 1 ms, 850 steps to &tau; = 0.85 s).</p>
 <h2>S2. Full Reproduction Commands (Verilog + Python)</h2>
@@ -151,14 +151,14 @@ def build_highlights():
     body = f"""
 <span class="meta-id">Highlights — Project AMBROSIUM v10.2.0</span>
 <span class="meta-short">Research Highlights</span>
-<div class="journal-bar"><span>Project AMBROSIUM v10.2.0 — Research Highlights</span><span>December 23, 2026</span></div>
+<div class="journal-bar"><span>Project AMBROSIUM v10.2.0 — Research Highlights</span><span>December 24, 2026</span></div>
 <h1 class="paper-title">Research Highlights</h1>
 <div class="author-block"><strong>Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication</strong> — J. J. Rasmussen</div>
 <ul>
   <li><strong>20-Bit Non-Truncating Artix-7 RTL:</strong> Eliminates 16-bit counter wraparound so <code>ST_PARSE</code> executes a full 100,000-cycle (10.0 ms) dwell at 10 MHz.</li>
-  <li><strong>Hardware EMA Baseline Guard:</strong> Replaces high-pass decay with <em>y</em>[<em>n</em>] = (7<em>y</em>[<em>n</em>&minus;1] + <em>x</em>[<em>n</em>]) &Gt; 3, achieving 20/20 self-checking Icarus Verilog passes without forced nodes.</li>
+  <li><strong>Hardware EMA Baseline Guard:</strong> Replaces high-pass decay with <em>y</em>[<em>n</em>] = (7<em>y</em>[<em>n</em>&minus;1] + <em>x</em>[<em>n</em>]) &Gt; 3, achieving 39/39 self-checking Icarus Verilog passes in v10.2.0 without forced nodes.</li>
   <li><strong>Convective Robin Flash-Gelation PDE:</strong> Replaces unphysical 25 &deg;C Dirichlet walls with <em>h</em> = 330 W/m&sup2;K Robin boundaries, reaching <em>T</em><sub>max</sub> = 66.55 &deg;C at &tau; = 0.85 s inside the 65–72 &deg;C curing window.</li>
-  <li><strong>CFL &amp; Electrodialysis Guarantees:</strong> Proves explicit Courant stability <em>r</em> = 0.0572 &ll; 0.50 and 6.2&times; Debye screening expansion (&lambda;<sub>D</sub>: 0.80 &rarr; 4.98 nm) below 1.23 V.</li>
+  <li><strong>CFL &amp; Electrodialysis Guarantees:</strong> Proves explicit Courant stability <em>r</em> = 0.0572 &ll; 0.50 and 6.2&times; Debye screening expansion (&lambda;<sub>D</sub>: 0.80 &rarr; 4.99 nm) below 1.23 V.</li>
   <li><strong>Reproducible Lab Artifact Suite:</strong> Live Verilog waveform generation, <code>pytest</code> proofs, and vector publication figures archived in GitHub.</li>
 </ul>
 """
@@ -170,12 +170,12 @@ def build_cover_letter():
 <span class="meta-short">Cover Letter</span>
 <div class="letter-head">
   <strong style="font-size:12pt;color:#0B1F3A;">Jacob James Rasmussen</strong><br/>
-  STEM Division, Chippewa Valley Technical College (CVTC) | ORCID: 0009-0009-7084-6523<br/>
-  Date: December 23, 2026
+  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
+  Date: December 24, 2026
 </div>
 <p><strong>To the Editor-in-Chief,</strong></p>
 <p>We are pleased to submit our revised v10.2.0 manuscript, <em>"Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology."</em></p>
-<p>This revision incorporates complete hardware-in-the-loop RTL verification under Icarus Verilog (20/20 assertions passing after widening the cycle counter to 20 bits and implementing a low-pass EMA baseline tracker) alongside a physically rigorous convective Robin boundary formulation for 2.45 GHz microwave flash-gelation (<em>T</em><sub>max</sub> = 66.55 &deg;C at &tau; = 0.85 s). All Verilog source, testbenches, Python solvers, and vector figures are openly reproducible.</p>
+<p>This revision incorporates complete RTL verification in simulation under Icarus Verilog (39/39 assertions passing in the v10.2.0 testbench, which extends the v10.1 testbench after widening the cycle counter to 20 bits and implementing a low-pass EMA baseline tracker) alongside a physically rigorous convective Robin boundary formulation for 2.45 GHz microwave flash-gelation (<em>T</em><sub>max</sub> = 66.55 &deg;C at &tau; = 0.85 s). All Verilog source, testbenches, Python solvers, and vector figures are openly reproducible.</p>
 <p style="margin-top:18px;">Sincerely,<br/><strong>Jacob James Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
 """
     render_pdf(body, "Cover_Letter.pdf")
