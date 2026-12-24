@@ -33,7 +33,7 @@ def build_main_manuscript():
 <h1 class="paper-title">Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology</h1>
 <div class="author-block">
   <strong>Jacob J. Rasmussen</strong><sup>1,*</sup><br/>
-  <sup>1</sup>Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
+  <sup>1</sup>Independent Researcher, Wisconsin, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
 </div>
 
 <div class="abstract-box">
@@ -134,7 +134,7 @@ def build_supplementary():
 <span class="meta-short">RTL Testbench &amp; Implicit Robin Solver</span>
 <div class="journal-bar"><span>Project AMBROSIUM v10.2.0 — Supplementary Information</span><span>December 24, 2026</span></div>
 <h1 class="paper-title">Supplementary Information: Icarus Verilog Verification Log &amp; Ghost-Node Robin Discretization</h1>
-<div class="author-block"><strong>Jacob J. Rasmussen</strong> &mdash; Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><strong>Jacob J. Rasmussen</strong> &mdash; Independent Researcher, Wisconsin, USA (ORCID: 0009-0009-7084-6523)</div>
 <h2>S1. Second-Order Ghost-Node Robin Discretization</h2>
 <p>At the symmetric microfluidic channel boundaries <em>x</em> = 0 and <em>x</em> = <em>L</em>, the convective Robin condition &minus;<em>k</em>(&part;<em>T</em>/&part;<em>x</em>) = <em>h</em>(<em>T</em> &minus; <em>T</em><sub>amb</sub>) is discretized to second order via central ghost nodes, giving the modified tridiagonal diagonal entry <em>A</em><sub>0,0</sub> = 1 + 2&lambda;(1 + <em>Bi</em><sub>&Delta;x</sub>) where <em>Bi</em><sub>&Delta;x</sub> = <em>h</em>&Delta;<em>x</em>/<em>k</em>, marched unconditionally stably with Backward Euler (&Delta;<em>t</em> = 1 ms, 850 steps to &tau; = 0.85 s).</p>
 <h2>S2. Full Reproduction Commands (Verilog + Python)</h2>
@@ -170,7 +170,7 @@ def build_cover_letter():
 <span class="meta-short">Cover Letter</span>
 <div class="letter-head">
   <strong style="font-size:12pt;color:#0B1F3A;">Jacob James Rasmussen</strong><br/>
-  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
+  Independent Researcher, Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
   Date: December 24, 2026
 </div>
 <p><strong>To the Editor-in-Chief,</strong></p>

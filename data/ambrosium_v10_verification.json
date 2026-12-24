@@ -6,7 +6,7 @@
   "publishing_model": "Traditional Subscription (No-Fee)",
   "author": {
     "name": "Jacob (Jake) James Rasmussen",
-    "affiliation": "CVTC STEM Division, Chippewa Valley Technical College, Shell Lake, WI, USA",
+    "affiliation": "Independent Researcher, Wisconsin, USA",
     "orcid": "0009-0009-7084-6523"
   },
   "evidence_scope_note": "All RTL checks are simulation (Icarus Verilog) + open-source logic synthesis (Yosys 0.52 synth_xilinx -family xc7) + Verilator 5.032 lint only. No Vivado place-and-route, static timing analysis, bitstream, or physical hardware bench measurement has been performed.",

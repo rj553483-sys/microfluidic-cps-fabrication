@@ -8,7 +8,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610717.svg)](https://doi.org/10.5281/zenodo.25610717)
 
 > **Manuscript:** *"Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology"*  
-> **Author:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA; ORCID: [`0009-0009-7084-6523`](https://orcid.org/0009-0009-7084-6523)  
+> **Author:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA; ORCID: [`0009-0009-7084-6523`](https://orcid.org/0009-0009-7084-6523)  
 > **Archive:** Zenodo version DOI [10.5281/zenodo.25610717](https://doi.org/10.5281/zenodo.25610717) (v10.2.0); Zenodo concept DOI [10.5281/zenodo.25605709](https://doi.org/10.5281/zenodo.25605709) (all versions)
 
 ---
