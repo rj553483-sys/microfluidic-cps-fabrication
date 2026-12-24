@@ -1,6 +1,6 @@
 # Project AMBROSIUM v10.2: Monolithic Cyber-Physical Microfluidic Fabrication
 
-![Version](https://img.shields.io/badge/version-v2.0.0%20(Ambrosium%20v10%20RTL)-0F4C81)
+![Version](https://img.shields.io/badge/version-v10.2.0%20(Ambrosium%20v10%20RTL)-0F4C81)
 ![Verilog](https://img.shields.io/badge/iverilog%20RTL-39%2F39%20passing-16A34A)
 ![Pytest](https://img.shields.io/badge/pytest-10%2F10%20passing-16A34A)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
