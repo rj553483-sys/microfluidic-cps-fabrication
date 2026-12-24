@@ -1,32 +1,38 @@
-name: Python Test CI
+name: Microfluidic CPS & RTL Verification CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
 
 jobs:
-  build:
+  python-verification:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.12'
-    - name: Install dependencies
-      run: |
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Run verification
-      run: |
-        python src/cfl_proof.py
-        python src/utils.py
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run Python thermal/CFL verification and pytest
+        run: |
+          python src/cfl_proof.py
+          python src/utils.py
+          pytest -v
 
   verilog-testbench:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - name: Install Icarus Verilog
-      run: sudo apt-get update && sudo apt-get install -y iverilog
-    - name: Compile and run tb_ambrosium_top
-      run: |
-        iverilog -g2005 -Wall -o tb_ambrosium_top.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v
-        vvp tb_ambrosium_top.vvp | tee tb_output.log
-        grep -q "TB RESULT: PASS" tb_output.log
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Compile and run tb_ambrosium_top
+        run: |
+          iverilog -g2005 -Wall -o tb_ambrosium_top.vvp src/ambrosium_top.v tests/tb_ambrosium_top.v
+          vvp tb_ambrosium_top.vvp | tee tb_output.log
+          grep -q "TB RESULT: PASS" tb_output.log
