@@ -1,5 +1,16 @@
 # Changelog
 
+## Peer Benchmark & Open-Source Synthesis — 2026-12-24
+
+- Ran real open-source logic synthesis of `src/ambrosium_top.v` with Yosys 0.52 (`synth_xilinx -family xc7 -top ambrosium_top`) and Verilator 5.032 lint (`--lint-only -Wall`); saved `data/yosys_synthesis_report.json` with the unmodified Yosys `stat -json` output, clearly labeled as open-source Yosys synthesis, NOT Vivado place-and-route, timing, or board capture.
+  - Result: 227 cells = 54 LUTs (LUT2–LUT6), 65 flip-flops (49 FDCE + 16 FDRE), 13 CARRY4, 1 DSP48E1, 1 BUFG, 17 IBUF, 23 OBUF, 53 INV; 0 BRAM / 0 memories.
+  - Finding: the 1024-word x 14-bit circular FIFO `fifo_mem` is written but never read, so Verilator reports `UNUSEDSIGNAL fifo_mem` and Yosys removes it ("Replacing memory \fifo_mem with list of registers", then optimized away). `x_prev` is also written but never read. RTL left unchanged pending an author decision.
+- Added `scripts/run_open_source_synthesis.py` to regenerate the synthesis/lint report.
+- Added `data/peer_benchmarks.json`: XC7A100T resources verified from Xilinx DS180 Table 2 (101,440 logic cells, 15,850 slices, 63,400 LUTs, 126,800 FFs, 240 DSP48E1, 135 BRAM36) plus 5 verified peer-reviewed papers (DOIs) and 5 open-source repositories.
+- Added `tests/test_synthesis_benchmarks.py` (4 tests) checking the report matches the current RTL SHA-256, derived counts match the raw stat output, utilization fits the XC7A100T, and benchmark DOIs are well formed. pytest is now 6/6.
+- Updated the README Verification Evidence Table with the open-source synthesis row; Vivado implementation and board capture remain not performed.
+- Updated `data/manifest.json`.
+
 ## Repository Metadata Polish - 2026-12-24
 
 - Added live GitHub Actions CI badge to `README.md` and a Zenodo DOI badge.

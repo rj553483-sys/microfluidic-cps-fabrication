@@ -1,0 +1,109 @@
+{
+  "label": "Verified peer-benchmark reference data for microfluidic-cps-fabrication (Project AMBROSIUM). Bibliographic metadata and abstracts verified via OpenAlex on 2026-12-24; device resources verified against Xilinx DS180 Table 2.",
+  "target_device_resources": {
+    "device": "AMD/Xilinx Artix-7 XC7A100T",
+    "source": "Xilinx 7 Series FPGAs Overview, DS180 (v1.8, 2011-09-13), Table 2 'Artix-7 FPGA Feature Summary by Device' (mirror: https://caxapa.ru/files/278597/ds180_7Series_Overview.pdf). The task brief cited DS181; the per-device resource table was verified in DS180.",
+    "logic_cells": 101440,
+    "slices": 15850,
+    "luts": 63400,
+    "flip_flops": 126800,
+    "dsp48e1": 240,
+    "bram_36kb": 135,
+    "bram_18kb": 270,
+    "block_ram_kb": 4860,
+    "derivation_note": "DS180 states each 7-series slice contains four LUTs and eight flip-flops; LUTs = 15,850 x 4 = 63,400 and FFs = 15,850 x 8 = 126,800."
+  },
+  "peer_reviewed_papers": [
+    {
+      "authors": "Mi Z, Chen X, Zhao X, Tang H, Wang W, Shan X, Lu X",
+      "year": 2024,
+      "title": "High-precision high-speed nanopore ping-pong control system based on field programmable gate array",
+      "venue": "Review of Scientific Instruments 95(7), 073202",
+      "doi": "10.1063/5.0213543",
+      "domain_relevance": "FPGA closed-loop control of solid-state nanopore translocation (closest functional analogue: detect an ionic-current event and actuate a voltage response).",
+      "reported_benchmarks": {
+        "minimum_overall_response_time_us": 6.5,
+        "control_precision_us": 1,
+        "tia_bandwidth_khz": 200
+      },
+      "hardware_evidence": "Experimental: home-built TIA + FPGA control + LabVIEW host; DNA recapture demonstrated."
+    },
+    {
+      "authors": "Li PengYu, Beh K K, Aizuddin F, Azahar A H, Loon T Y, Manaf A A",
+      "year": 2025,
+      "title": "FPGA-Based Real-Time Control System for Digital Microfluidics: A Parallel FSM Architecture with Dual-Stage Hardware Validation",
+      "venue": "IEEE International Conference on Sensors and Nanotechnology (SENNANO) 2025",
+      "doi": "10.1109/sennano64909.2025.11472968",
+      "domain_relevance": "Verilog FSM control of digital (EWOD) microfluidics; peer-reviewed conference paper.",
+      "reported_benchmarks": {
+        "response_time_ms": 200,
+        "operation_success_rate": ">90%",
+        "fpga_resource_utilization": "<15%"
+      },
+      "hardware_evidence": "Dual-stage hardware validation: 9x8 LED array, then 4x2 EWOD electrode array at 240 VDC; Cyclone IV EP4CE22F17C6N."
+    },
+    {
+      "authors": "Ding Y, Zhou J, Xi R, Liu X, Ma X, Ruan X, Wang D, Zheng G, Xiao L, Lei C R",
+      "year": 2026,
+      "title": "A Modular and Scalable FPGA Platform for Intelligent, High-Throughput Image-Activated Cell Sorting",
+      "venue": "Cytometry Part A",
+      "doi": "10.1002/cyto.a.70033",
+      "domain_relevance": "FPGA real-time microfluidic/flow cell sorting with measured latency.",
+      "reported_benchmarks": {
+        "segmentation_latency_ms": 3.06,
+        "clock_mhz": 272,
+        "throughput_fps": 16601
+      },
+      "hardware_evidence": "Deployed on an AMD-Xilinx accelerator card; sorted deformed vs normal HeLa cells and multiple cell types."
+    },
+    {
+      "authors": "Khaddour W, Uhring W, Dadouche F, Frick V, Madec M",
+      "year": 2020,
+      "title": "Time-Resolved fluorescence measurement system for real-time high-throughput microfluidic droplet sorting",
+      "venue": "IEEE International New Circuits and Systems Conference (NEWCAS) 2020",
+      "doi": "10.1109/newcas49341.2020.9159813",
+      "domain_relevance": "FPGA SoC real-time droplet detection/decision for microfluidic sorting; peer-reviewed conference paper.",
+      "reported_benchmarks": {
+        "droplet_rate_tested_up_to_per_s": 1000
+      },
+      "hardware_evidence": "Cyclone V SoC FPGA + ARM HPS; tested with simulated droplet flow rates."
+    },
+    {
+      "authors": "Wang N, Liu R, Asmare N, Chu C-H, Civelekoglu O, Sarioglu A F",
+      "year": 2021,
+      "title": "Closed-loop feedback control of microfluidic cell manipulation via deep-learning integrated sensor networks",
+      "venue": "Lab on a Chip 21(10), 1916",
+      "doi": "10.1039/d1lc00076d",
+      "domain_relevance": "Closed-loop microfluidic feedback control in the stated journal target (Lab on a Chip); not FPGA-based.",
+      "reported_benchmarks": {},
+      "hardware_evidence": "Experimental adaptive microfluidic chip with distributed electrical sensors and PI pressure control."
+    }
+  ],
+  "open_source_repositories": [
+    {
+      "url": "https://github.com/cocotb/cocotb",
+      "description": "cocotb: Python-based chip (RTL) verification",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://github.com/enjoy-digital/litex",
+      "description": "LiteX: Build your hardware, easily! (includes Artix-7 board targets)",
+      "license": "NOASSERTION (GitHub license detection)"
+    },
+    {
+      "url": "https://github.com/olofk/fusesoc",
+      "description": "Package manager and build abstraction tool for FPGA/ASIC development",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "url": "https://github.com/wenzel-lab/droplet-sorting-FPGA-controller",
+      "description": "RITMOS conductor: FPGA control software for real-time microfluidic droplet (FADS) analysis on RedPitaya",
+      "license": "NOASSERTION (GitHub license detection)"
+    },
+    {
+      "url": "https://github.com/TimD1/SquiggleFilter",
+      "description": "Hardware accelerator for real-time ReadUntil filtering of nanopore sequencing squiggles (MICRO 2021, DOI 10.1145/3466752.3480117)",
+      "license": null
+    }
+  ]
+}

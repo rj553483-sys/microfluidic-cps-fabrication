@@ -56,6 +56,30 @@
       "dataset_version": "canonical v1.0 (reconciled 2026-12-24)",
       "data_tier": "config",
       "description": "Canonical Artix-7 XC7A100T constraints (10 MHz functional clock, create_clock -period 100.000 -waveform {0 50.000}; placeholder pins); device and clock match src/ambrosium_top.v and data/ambrosium_v10_verification.json. Not used in any implemented bitstream."
+    },
+    {
+      "path": "data/yosys_synthesis_report.json",
+      "sha256": "605c805f58c37faa8c1e6ae498ebc26acd7d87b81b9e881f397e0383fef04e12",
+      "bytes": 3475,
+      "dataset_version": "Yosys 0.52 / Verilator 5.032 (2026-12-24)",
+      "data_tier": "summary",
+      "description": "Open-source Yosys synth_xilinx (xc7) utilization with unmodified stat -json plus Verilator lint warnings for src/ambrosium_top.v. Not Vivado place-and-route, not timing, not board capture."
+    },
+    {
+      "path": "data/peer_benchmarks.json",
+      "sha256": "c21bc572cde75068fbc2c9c3be63a1b016e771fd3e9af50647ad0f956faadfee",
+      "bytes": 5689,
+      "dataset_version": "verified 2026-12-24",
+      "data_tier": "metadata",
+      "description": "XC7A100T resource capacities (Xilinx DS180 Table 2), verified peer-reviewed benchmark papers with DOIs, and open-source FPGA/microfluidic repositories."
+    },
+    {
+      "path": "scripts/run_open_source_synthesis.py",
+      "sha256": "d1f9f50b72d96df781542c6564e592c4481fba9730f9195f4516c278bf96b14d",
+      "bytes": 4424,
+      "dataset_version": "2026-12-24",
+      "data_tier": "code",
+      "description": "Regenerates data/yosys_synthesis_report.json from real Yosys and Verilator runs."
     }
   ]
 }

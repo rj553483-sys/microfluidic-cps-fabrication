@@ -26,6 +26,8 @@
 | RTL-simulated (waveform) | Figure 1 live Icarus Verilog waveform | FSM / counter / EMA traces from `vvp` | **Verified in simulation** |
 | Python continuum model | `python -m pytest -v` (CFL + Robin) and `python src/cfl_proof.py` | 2/2 pytest; `r = 0.0572`, `T_max = 66.55 °C` | **Verified in simulation** |
 | Constraints | `constraints/artix7_xc7a100t.xdc` | XC7A100T, 10 MHz clock (`-period 100.000`) + placeholder pins | **Canonical template pinout** (not implemented) |
+| Open-source synthesis (logic mapping only) | `python scripts/run_open_source_synthesis.py` (Yosys 0.52 `synth_xilinx -family xc7` + Verilator 5.032 lint), `data/yosys_synthesis_report.json` | 54 LUTs, 65 flip-flops, 13 CARRY4, 1 DSP48E1, 0 BRAM; Verilator: 3 `UNUSEDSIGNAL` warnings (`x_prev`, `fifo_mem` never read, `ema_next[31:16]`) | **Synthesized with open-source Yosys only** (not Vivado) |
+| Peer benchmark reference data | `data/peer_benchmarks.json` | XC7A100T resources (DS180 Table 2) + 5 verified peer-reviewed papers with DOIs | **Reference data** |
 | Synthesis / implementation | Vivado synthesis, place & route, timing report | — | **Not yet performed** |
 | Board-captured hardware | Artix-7 oscilloscope / logic-analyzer traces, on-board ADC stimulus | — | **Pending — not yet board-captured** |
 

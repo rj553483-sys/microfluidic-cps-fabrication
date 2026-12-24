@@ -1,0 +1,112 @@
+{
+  "label": "OPEN-SOURCE Yosys synthesis (synth_xilinx -family xc7) + Verilator lint. NOT Vivado synthesis/place-and-route, NOT static timing analysis, NOT board capture.",
+  "generated_by": "python scripts/run_open_source_synthesis.py",
+  "rtl_file": "src/ambrosium_top.v",
+  "rtl_sha256": "ef1c80a614b8dad804067517abca93701cec231706d19281bd69161b4bac81f1",
+  "tools": {
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)",
+    "install_source": "Debian trixie packages (apt)"
+  },
+  "yosys_command": "yosys -p 'read_verilog src/ambrosium_top.v; synth_xilinx -family xc7 -top ambrosium_top; stat -json'",
+  "yosys_exit_code": 0,
+  "yosys_warnings": [
+    "Warning: Replacing memory \\fifo_mem with list of registers. See src/ambrosium_top.v:75"
+  ],
+  "yosys_stat_json_unmodified": {
+    "creator": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "invocation": "stat -json ",
+    "modules": {
+      "\\ambrosium_top": {
+        "num_wires": 106,
+        "num_wire_bits": 461,
+        "num_pub_wires": 16,
+        "num_pub_wire_bits": 105,
+        "num_ports": 11,
+        "num_port_bits": 40,
+        "num_memories": 0,
+        "num_memory_bits": 0,
+        "num_processes": 0,
+        "num_cells": 227,
+        "num_cells_by_type": {
+          "BUFG": 1,
+          "CARRY4": 13,
+          "DSP48E1": 1,
+          "FDCE": 49,
+          "FDRE": 16,
+          "IBUF": 17,
+          "INV": 53,
+          "LUT2": 1,
+          "LUT3": 6,
+          "LUT4": 4,
+          "LUT5": 24,
+          "LUT6": 19,
+          "OBUF": 23
+        }
+      }
+    },
+    "design": {
+      "num_wires": 106,
+      "num_wire_bits": 461,
+      "num_pub_wires": 16,
+      "num_pub_wire_bits": 105,
+      "num_ports": 11,
+      "num_port_bits": 40,
+      "num_memories": 0,
+      "num_memory_bits": 0,
+      "num_processes": 0,
+      "num_cells": 227,
+      "num_cells_by_type": {
+        "BUFG": 1,
+        "CARRY4": 13,
+        "DSP48E1": 1,
+        "FDCE": 49,
+        "FDRE": 16,
+        "IBUF": 17,
+        "INV": 53,
+        "LUT2": 1,
+        "LUT3": 6,
+        "LUT4": 4,
+        "LUT5": 24,
+        "LUT6": 19,
+        "OBUF": 23
+      }
+    }
+  },
+  "derived_utilization": {
+    "lut1_to_lut6_total": 54,
+    "flip_flops_FD_total": 65,
+    "carry4": 13,
+    "dsp48e1": 1,
+    "block_ram_primitives": 0,
+    "inferred_memories_after_synth": 0,
+    "note": "Derived by summing num_cells_by_type of the unmodified Yosys stat -json output below."
+  },
+  "verilator_command": "verilator --lint-only -Wall src/ambrosium_top.v",
+  "verilator_exit_code": 1,
+  "verilator_warnings": [
+    {
+      "code": "UNUSEDSIGNAL",
+      "file": "src/ambrosium_top.v",
+      "line": 47,
+      "message": "Signal is not used: 'x_prev'"
+    },
+    {
+      "code": "UNUSEDSIGNAL",
+      "file": "src/ambrosium_top.v",
+      "line": 51,
+      "message": "Signal is not used: 'fifo_mem'"
+    },
+    {
+      "code": "UNUSEDSIGNAL",
+      "file": "src/ambrosium_top.v",
+      "line": 59,
+      "message": "Bits of signal are not used: 'ema_next'[31:16]"
+    }
+  ],
+  "limitations": [
+    "Yosys synth_xilinx performs logic synthesis/technology mapping only; it does not place, route, or report timing (no WNS/TNS/Fmax).",
+    "Pin constraints in constraints/artix7_xc7a100t.xdc are placeholders and were not applied.",
+    "No Artix-7 bitstream was generated and no board measurement exists."
+  ]
+}
