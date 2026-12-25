@@ -153,13 +153,13 @@ def make_figure1():
     ax1.axvspan(100.13, 110.13, color=C_GREEN, alpha=0.10)
     ax1.axvspan(110.25, 111.68, color=C_RED, alpha=0.12)
     ax1.text(48, 1.35, "ST_PARSE: Full 100,000-cycle dwell\n(20-bit counter, no 16-bit truncation)", ha="center", fontsize=8.2, color=C_BLUE, fontweight="bold")
-    ax1.annotate("ST_ACTUATE\n(10,000 cyc,\nRF @ 8,500)", xy=(105.0, 2.0), xytext=(78.0, 2.50),
+    ax1.annotate("ST_ACTUATE\n(10,000 cyc,\nRF @ 8,500)", xy=(105.0, 2.0), xytext=(70.0, 2.42),
                  fontsize=8.0, color=C_GREEN, fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.2))
-    ax1.annotate("ST_CORRECT\n(1,420 cyc WCET)", xy=(111.0, 3.0), xytext=(92.0, 3.05),
+    ax1.annotate("ST_CORRECT\n(1,420 cyc WCET)", xy=(111.0, 3.0), xytext=(84.0, 3.22),
                  fontsize=8.0, color=C_RED, fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.2))
-    ax1.set_ylim(-0.3, 3.60)
+    ax1.set_ylim(-0.3, 3.95)
 
     ax2.plot(cyc, counter, color=C_ORANGE, lw=2.2, label="20-bit cycle_counter (k-clocks)")
     ax2.axhline(100.0, color=C_GREEN, ls="--", lw=1.4, label="Target 100,000 cycles (10.0 ms @ 10 MHz)")
@@ -233,7 +233,7 @@ def make_figure2():
     cfl_max = run_simulation()
     assert abs(np.max(T_rob) - cfl_max) < 1e-6
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6), gridspec_kw={"wspace": 0.28})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6), gridspec_kw={"wspace": 0.36})
 
     ax1.axhspan(65.0, 72.0, color=C_GREEN, alpha=0.14, label=r"Target Flash-Gelation Window ($65$–$72\,^\circ\mathrm{C}$)")
     ax1.plot(x, T_rob, color=C_BLUE, lw=2.5, label=f"Convective Robin BC ($h=330\\;\\mathrm{{W/m^2K}}$): $T_{{\\max}} = {np.max(T_rob):.2f}\\,^\\circ\\mathrm{{C}}$")
@@ -245,14 +245,14 @@ def make_figure2():
                  bbox=dict(boxstyle="round,pad=0.35", fc="#F0FDF4", ec=C_GREEN),
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.3))
     ax1.annotate(f"Unphysical Isothermal Pinning\n($T_{{\\max}} = {np.max(T_dir):.2f}\\,^\\circ\\mathrm{{C}}$)",
-                 xy=(25.0, np.max(T_dir)), xytext=(9.0, 33.5), fontsize=8.1, color=C_RED,
+                 xy=(40.0, np.max(T_dir)), xytext=(27.0, 37.5), fontsize=8.1, color=C_RED,
                  arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.2))
     ax1.set_xlabel(r"Microfluidic Channel Cross-Section $x$ ($\mu\mathrm{m}$)")
     ax1.set_ylabel(r"Temperature $T(x, \tau)$ ($^\circ\mathrm{C}$)")
     ax1.set_title(r"(a) Spatial Temperature Profile at $\tau = 0.85$ s ($L = 50\;\mu\mathrm{m}$)")
     ax1.set_xlim(0, 50)
     ax1.set_ylim(20, 78)
-    ax1.legend(loc="lower right", fontsize=7.4, frameon=True, framealpha=0.92)
+    ax1.legend(loc="lower left", fontsize=7.4, frameon=True, framealpha=0.95)
 
     ax2.axhspan(65.0, 72.0, color=C_GREEN, alpha=0.14, label=r"Gelation Window ($65$–$72\,^\circ\mathrm{C}$)")
     ax2.plot(t_h, T_mid_rob, color=C_BLUE, lw=2.5, label="Robin BC Centerline $T(L/2, t)$")

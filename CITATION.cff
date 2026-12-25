@@ -4,17 +4,18 @@ authors:
   - family-names: "Rasmussen"
     given-names: "Jacob James"
     orcid: "https://orcid.org/0009-0009-7084-6523"
+    affiliation: "Independent Researcher, Wisconsin, USA"
 title: "microfluidic-cps-fabrication (Ambrosium v10 RTL)"
-version: "10.2.0"
+version: "10.2.1"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/microfluidic-cps-fabrication"
-abstract: "Project AMBROSIUM v10 RTL: microfluidic cyber-physical fabrication verification suite (Icarus Verilog RTL testbench, Python thermal/CFL checks). Release version 10.2.0; RTL design revision Ambrosium v10."
-doi: "10.5281/zenodo.25610717"
+abstract: "Project AMBROSIUM v10 RTL: microfluidic cyber-physical fabrication verification suite (Icarus Verilog RTL testbench, Python thermal/CFL checks). Release version 10.2.1; RTL design revision Ambrosium v10."
+doi: "10.5281/zenodo.25605709"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25610717"
-    description: "Zenodo archive of version 10.2.0 (this version)"
+    value: "10.5281/zenodo.25612165"
+    description: "Zenodo archive of the previous version 10.2.0"
   - type: doi
     value: "10.5281/zenodo.25605709"
     description: "Zenodo concept DOI (all versions)"

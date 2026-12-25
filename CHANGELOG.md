@@ -1,5 +1,10 @@
 # Changelog
 
+## v10.2.1 — 2026-12-24 (Batch 2 checklist)
+
+- Separated the Figure 1 ST_ACTUATE and ST_CORRECT callouts, moved the Figure 2 legend off the Dirichlet curve so the isothermal-pinning arrow is visible, and widened the gap between Figure 2 panels. Added an abstract scope sentence limiting claims to verified RTL simulation and 1D PDE co-simulation. Added REPRODUCIBILITY.md, LICENSE-CC-BY-4.0.txt, and a README Scope & Limitations box.
+
+
 ## v10.2.0 — 2026-12-24 (RTL BRAM FIFO Remediation, Zero-Warning Lint & Ground-Truth Audit Fixes)
 
 ### Fixed

@@ -1,15 +1,22 @@
 # Project AMBROSIUM v10.2: Monolithic Cyber-Physical Microfluidic Fabrication
 
-![Version](https://img.shields.io/badge/version-v10.2.0%20(Ambrosium%20v10%20RTL)-0F4C81)
+## Scope & Limitations
+
+> **(a) Claim tested:** whether the 20-bit Artix-7 safety-controller RTL (`src/ambrosium_top.v`) passes its self-checking Icarus Verilog testbench and whether the 1D convective-Robin thermal PDE reaches the 65–72 °C gelation window within the CFL bound.  
+> **(b) Not proven:** all evidence is simulation (RTL simulation, Yosys synthesis, Verilator lint, 1D PDE co-simulation); no Artix-7 board, microfluidic device, or hydrogel cure has been fabricated or measured.  
+> **(c) Would falsify it:** a failing testbench assertion or counter truncation in RTL simulation, a board measurement that disagrees with the simulated FSM/counter timing, or a measured cure temperature outside the simulated Robin-BC profile.  
+
+
+![Version](https://img.shields.io/badge/version-v10.2.1%20(Ambrosium%20v10%20RTL)-0F4C81)
 ![Verilog](https://img.shields.io/badge/iverilog%20RTL-39%2F39%20passing-16A34A)
 ![Pytest](https://img.shields.io/badge/pytest-10%2F10%20passing-16A34A)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/microfluidic-cps-fabrication/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610717.svg)](https://doi.org/10.5281/zenodo.25610717)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25605709.svg)](https://doi.org/10.5281/zenodo.25605709)
 
 > **Manuscript:** *"Project AMBROSIUM v10.2.0: Monolithic Cyber-Physical Microfluidic Fabrication with Verified 20-Bit Artix-7 RTL, Convective Robin Flash-Gelation, and 10 MHz Nanopore Metrology"*  
 > **Author:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA; ORCID: [`0009-0009-7084-6523`](https://orcid.org/0009-0009-7084-6523)  
-> **Archive:** Zenodo version DOI [10.5281/zenodo.25610717](https://doi.org/10.5281/zenodo.25610717) (v10.2.0); Zenodo concept DOI [10.5281/zenodo.25605709](https://doi.org/10.5281/zenodo.25605709) (all versions)
+> **Archive:** Previous Zenodo version DOI [10.5281/zenodo.25612165](https://doi.org/10.5281/zenodo.25612165) (v10.2.0); Zenodo concept DOI [10.5281/zenodo.25605709](https://doi.org/10.5281/zenodo.25605709) (all versions)
 
 ---
 
@@ -17,7 +24,7 @@
 
 > **Tier 1 — Active Hardware/RTL Candidate.** Scope is deliberately narrow: the synthesizable 20-bit Artix-7 safety-controller RTL (`src/ambrosium_top.v`) and the 1D convective-Robin thermal / CFL solver. All verification evidence to date is **simulation-based**; no physical Artix-7 board has been programmed or measured.
 
-> **Licensing:** Source code (Python, Verilog, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
+> **Licensing:** Source code (Python, Verilog, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are licensed under CC BY 4.0 ([`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)).
 
 ### Verification Evidence Table
 
